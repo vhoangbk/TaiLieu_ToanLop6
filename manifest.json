@@ -1,0 +1,25 @@
+{
+  "_ghi_chu": "Manifest KHÔNG chứa URL tải trực tiếp vì chưa xác minh được liên kết nào. Điền 'url' sau khi bạn tự tìm trên trang chính thống, rồi chạy tai_tai_lieu.py. Cột 'nguon_tham_khao' chỉ là tên trang để bạn tìm.",
+  "nguon_tham_khao": [
+    "Hành Trang Số - NXB Giáo dục Việt Nam (hanhtrangso.nxbgd.vn)",
+    "Hoc10.vn",
+    "Sách Mềm"
+  ],
+  "items": [
+    {"id": "KNTT_SGK_T1", "ten": "Toán 6 Tập 1 - Kết nối tri thức với cuộc sống", "nxb": "NXB Giáo dục Việt Nam", "file": "01_SGK/KNTT_SGK_T1.pdf", "url": "", "trang_thai": "chua_tai"},
+    {"id": "KNTT_SGK_T2", "ten": "Toán 6 Tập 2 - Kết nối tri thức với cuộc sống", "nxb": "NXB Giáo dục Việt Nam", "file": "01_SGK/KNTT_SGK_T2.pdf", "url": "", "trang_thai": "chua_tai"},
+    {"id": "CTST_SGK_T1", "ten": "Toán 6 Tập 1 - Chân trời sáng tạo", "nxb": "NXB Giáo dục Việt Nam", "file": "01_SGK/CTST_SGK_T1.pdf", "url": "", "trang_thai": "chua_tai"},
+    {"id": "CTST_SGK_T2", "ten": "Toán 6 Tập 2 - Chân trời sáng tạo", "nxb": "NXB Giáo dục Việt Nam", "file": "01_SGK/CTST_SGK_T2.pdf", "url": "", "trang_thai": "chua_tai"},
+    {"id": "CD_SGK_T1", "ten": "Toán 6 Tập 1 - Cánh diều", "nxb": "cần xác minh trên bìa sách", "file": "01_SGK/CD_SGK_T1.pdf", "url": "", "trang_thai": "chua_tai"},
+    {"id": "CD_SGK_T2", "ten": "Toán 6 Tập 2 - Cánh diều", "nxb": "cần xác minh trên bìa sách", "file": "01_SGK/CD_SGK_T2.pdf", "url": "", "trang_thai": "chua_tai"},
+    {"id": "KNTT_SBT_T1", "ten": "Sách bài tập Toán 6 Tập 1 - KNTT", "nxb": "NXB Giáo dục Việt Nam", "file": "02_SBT/KNTT_SBT_T1.pdf", "url": "", "trang_thai": "chua_tai"},
+    {"id": "KNTT_SBT_T2", "ten": "Sách bài tập Toán 6 Tập 2 - KNTT", "nxb": "NXB Giáo dục Việt Nam", "file": "02_SBT/KNTT_SBT_T2.pdf", "url": "", "trang_thai": "chua_tai"},
+    {"id": "CTST_SBT_T1", "ten": "Sách bài tập Toán 6 Tập 1 - CTST", "nxb": "NXB Giáo dục Việt Nam", "file": "02_SBT/CTST_SBT_T1.pdf", "url": "", "trang_thai": "chua_tai"},
+    {"id": "CTST_SBT_T2", "ten": "Sách bài tập Toán 6 Tập 2 - CTST", "nxb": "NXB Giáo dục Việt Nam", "file": "02_SBT/CTST_SBT_T2.pdf", "url": "", "trang_thai": "chua_tai"},
+    {"id": "CD_SBT_T1", "ten": "Sách bài tập Toán 6 Tập 1 - Cánh diều", "nxb": "cần xác minh", "file": "02_SBT/CD_SBT_T1.pdf", "url": "", "trang_thai": "chua_tai"},
+    {"id": "CD_SBT_T2", "ten": "Sách bài tập Toán 6 Tập 2 - Cánh diều", "nxb": "cần xác minh", "file": "02_SBT/CD_SBT_T2.pdf", "url": "", "trang_thai": "chua_tai"},
+    {"id": "NC_VHB", "ten": "Nâng cao và phát triển Toán 6", "tac_gia": "Vũ Hữu Bình", "nxb": "cần xác minh (bản theo CT 2018 có thể khác bản cũ)", "file": "03_NangCao/NangCao_VuHuuBinh.pdf", "url": "", "trang_thai": "chua_tai"},
+    {"id": "NC_CD", "ten": "Bài tập nâng cao và một số chuyên đề Toán 6", "tac_gia": "cần xác minh", "file": "03_NangCao/NangCao_ChuyenDe.pdf", "url": "", "trang_thai": "chua_tai"},
+    {"id": "NC_HSG", "ten": "Tuyển tập đề thi HSG Toán 6", "tac_gia": "cần xác minh", "file": "03_NangCao/NangCao_DeHSG.pdf", "url": "", "trang_thai": "chua_tai"}
+  ]
+}
