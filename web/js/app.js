@@ -24,6 +24,7 @@
 
   function home() {
     var h = '<h1>Chọn chương</h1><div class="list">';
+    if (window.ExamUI) h += '<a class="item" href="#/de">📝 Đề kiểm tra học kì<small>' + ExamUI.summary() + '</small></a>';
     window.MANIFEST.forEach(function (m) {
       var c = chapter(m.id);
       if (!c) { h += '<span class="item off">Chương ' + m.id + '. ' + m.title + '<small>Sắp có</small></span>'; return; }
@@ -123,7 +124,8 @@
 
   function route() {
     var h = location.hash.replace(/^#/, '') || '/', m;
-    if ((m = /^\/c\/(\d+)$/.exec(h))) chapterView(+m[1]);
+    if (/^\/de(\/|$)/.test(h) && window.ExamUI) ExamUI.route(h);
+    else if ((m = /^\/c\/(\d+)$/.exec(h))) chapterView(+m[1]);
     else if ((m = /^\/t\/(\w+)$/.exec(h))) topicView(m[1]);
     else home();
   }

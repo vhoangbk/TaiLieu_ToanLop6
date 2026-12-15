@@ -34,6 +34,39 @@ function validateChapter(ch, expected) {
   }
   return e;
 }
+function validateExams(exams) {
+  const e = [], ids = new Set(), T = ['number', 'fraction', 'set', 'text', 'choice', 'self'];
+  const odd = (x) => typeof x === 'string' && (x.match(/\$/g) || []).length % 2;
+  for (const ex of exams) {
+    let tn = 0, tot = 0;
+    for (const it of ex.items) {
+      const w = (m) => e.push(`đề ${ex.id} ${it.id}: ${m}`);
+      if (ids.has(ex.id + it.id)) w('id trùng'); ids.add(ex.id + it.id);
+      if (odd(it.prompt)) w('số dấu $ lẻ ở prompt');
+      if (!it.subs || !it.subs.length) w('không có ý nào');
+      (it.subs || []).forEach((s, i) => {
+        const x = (m) => w(`ý ${i}: ${m}`);
+        tot += Math.round(s.points * 100); if (it.part === 'tn') tn += Math.round(s.points * 100);
+        if (!T.includes(s.type)) x('type không hợp lệ');
+        if (!Array.isArray(s.steps) || !s.steps.length) x('steps rỗng');
+        for (const t of [s.q, ...(s.steps || []), ...(s.choices || [])]) if (odd(t)) x('số dấu $ lẻ');
+        if (s.type === 'choice') {
+          if (!Array.isArray(s.choices) || s.choices.length !== 4) x('cần đúng 4 lựa chọn');
+          else if (!/^[1-4]$/.test(s.answer)) x('answer không hợp lệ');
+        }
+        if (s.verify === undefined) { if (s.type !== 'choice') x('thiếu verify'); return; }
+        try {
+          const v = new Function('return (' + s.verify + ')')();
+          if (s.type === 'self') { if (v !== true) x('verify câu tự đối chiếu sai'); }
+          else if (check({ type: s.type, answer: s.answer }, String(v)).status !== 'correct') x(`verify cho ${v} ≠ answer ${s.answer}`);
+        } catch (err) { x('verify lỗi: ' + err.message); }
+      });
+    }
+    if (tot !== 1000) e.push(`đề ${ex.id}: tổng điểm ${tot / 100} ≠ 10`);
+    if (tn !== 400) e.push(`đề ${ex.id}: điểm trắc nghiệm ${tn / 100} ≠ 4`);
+  }
+  return e;
+}
 if (require.main === module) {
   const dir = path.join(__dirname, '../web/data'); let bad = 0, n = 0, tp = 0;
   global.window = { CHAPTERS: [] };
@@ -46,7 +79,10 @@ if (require.main === module) {
     const errs = validateChapter(ch, EXPECTED[ch.id - 1]); errs.forEach(x => console.log('LỖI', x));
     bad += errs.length; tp += ch.topics.length; n += ch.topics.reduce((a, t) => a + t.questions.length, 0);
   }
+  new Function('window', fs.readFileSync(path.join(dir, 'dethi.js'), 'utf8'))(global.window);
+  const ee = validateExams(global.window.EXAMS); ee.forEach(x => console.log('LỖI', x)); bad += ee.length;
+  console.log(`${global.window.EXAMS.length} đề thi`);
   console.log(`${global.window.CHAPTERS.length} chương, ${tp} dạng, ${n} câu, ${bad} lỗi`);
   process.exit(bad ? 1 : 0);
 }
-module.exports = { validateChapter, EXPECTED };
+module.exports = { validateChapter, validateExams, EXPECTED };
