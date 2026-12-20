@@ -183,8 +183,163 @@
     ])
   ];
 
+  var D3C8 = '<svg viewBox="0 0 480 130" width="480" role="img" aria-label="Bốn hình: A tam giác đều, B cánh quạt, C trái tim, D cánh diều">' +
+    '<g ' + G + ' stroke-linejoin="round"><polygon points="60,15 15,90 105,90"/>' +
+    '<path d="M190,65 L168,28 M190,65 L212,28 M190,65 L168,102 M190,65 L212,102" stroke-width="9" stroke-linecap="round"/><circle cx="190" cy="65" r="6"/>' +
+    '<path d="M320,95 C270,60 285,25 320,48 C355,25 370,60 320,95 Z"/>' +
+    '<polygon points="430,12 465,50 430,100 395,50"/></g>' +
+    '<g ' + T + ' text-anchor="middle"><text x="60" y="122">A. Tam giác đều</text><text x="190" y="122">B. Cánh quạt</text><text x="320" y="122">C. Trái tim</text><text x="430" y="122">D. Cánh diều</text></g></svg>';
+
+  var D3B4 = '<svg viewBox="0 0 300 150" width="300" role="img" aria-label="Hình chữ nhật dài 6 m, rộng 4 m; bốn đỉnh của hình thoi nằm ở trung điểm các cạnh">' +
+    '<g ' + G + ' stroke-linejoin="round"><rect x="20" y="25" width="240" height="100"/><polygon points="140,25 260,75 140,125 20,75" stroke="#2a9d3f"/></g>' +
+    '<g ' + T + ' text-anchor="middle"><text x="140" y="18">6 m</text></g><g ' + T + '><text x="266" y="80">4 m</text></g></svg>';
+
+  // ================= ĐỀ 3 =================
+  var de3 = [
+    TN(1, 'Phần tử nào <b>không</b> thuộc tập hợp $A=\\{x\\in ℕ\\mid 10\\le x<20\\}$?',
+      ['20', '10', '19', '15'], 1,
+      ['$A=\\{10;11;12;\\dots;19\\}$.', 'Số 20 không nhỏ hơn 20 nên $20\\notin A$.'],
+      '[20,10,19,15].findIndex(n=>!(n>=10&&n<20))+1'),
+    TN(2, 'Bội chung nhỏ nhất của $12;15;18$ là:',
+      ['360', '180', '450', '90'], 2,
+      ['$12=2^2\\cdot3$; $15=3\\cdot5$; $18=2\\cdot3^2$.', 'BCNN $=2^2\\cdot3^2\\cdot5=180$.'],
+      '[360,180,450,90].indexOf((()=>{let n=1;while(n%12||n%15||n%18)n++;return n})())+1'),
+    TN(3, 'Lũy thừa với số mũ là $5$, cơ số là $12$ được viết là:',
+      ['$12^5$', '$5^{12}$', '$51^2$', '$21^5$'], 1,
+      ['Lũy thừa cơ số $a$, số mũ $n$ viết là $a^n$.', 'Cơ số 12, số mũ 5 nên viết $12^5$.']),
+    TN(4, 'Số nào chia hết cho $5$ nhưng không chia hết cho $9$?',
+      ['180', '225', '405', '305'], 4,
+      ['180, 225, 405 có tổng các chữ số là 9, đều chia hết cho 9.', '$305$ tận cùng là 5 nên chia hết cho 5, và $3+0+5=8$ không chia hết cho 9.'],
+      '[180,225,405,305].findIndex(n=>n%5==0&&n%9!=0)+1'),
+    TN(5, 'Chiếc diều của bạn Minh bay cao $15\\ m$ (so với mặt đất). Sau một lúc, độ cao của chiếc diều tăng $2\\ m$, rồi sau đó lại giảm $3\\ m$. Hỏi chiếc diều ở độ cao bao nhiêu (so với mặt đất) sau hai lần thay đổi?',
+      ['$13\\ m$', '$14\\ m$', '$16\\ m$', '$21\\ m$'], 2,
+      ['Độ cao: $15+2+(-3)=14\\ (m)$.'],
+      '[13,14,16,21].indexOf(15+2-3)+1'),
+    TN(6, 'Tập hợp nào chỉ gồm các số nguyên tố?',
+      ['$\\{1;2;5;7\\}$', '$\\{3;10;7;13\\}$', '$\\{3;5;7;11\\}$', '$\\{13;15;17;19\\}$'], 3,
+      ['A có số 1 không phải số nguyên tố. B có 10 là hợp số. D có 15 là hợp số.', '$\\{3;5;7;11\\}$ gồm toàn số nguyên tố.'],
+      '[[1,2,5,7],[3,10,7,13],[3,5,7,11],[13,15,17,19]].findIndex(a=>a.every(n=>n>1&&[...Array(n).keys()].slice(2).every(d=>n%d)))+1'),
+    TN(7, 'Trong các số nguyên sau: $(-2022);(-2000);(-2021);(-1999)$. Số lớn nhất là:',
+      ['$-1999$', '$-2022$', '$-2000$', '$-2021$'], 1,
+      ['Với số nguyên âm, giá trị tuyệt đối càng nhỏ thì số càng lớn.', '$1999<2000<2021<2022$ nên $-1999>-2000>-2021>-2022$.'],
+      '[-1999,-2022,-2000,-2021].indexOf(Math.max(-2022,-2000,-2021,-1999))+1'),
+    TN(8, 'Trong các hình dưới đây, hình nào có tâm đối xứng?',
+      ['Tam giác đều', 'Cánh quạt', 'Trái tim', 'Cánh diều'], 2,
+      ['Chỉ có hình cánh quạt khi quay nửa vòng quanh tâm thì chồng khít với chính nó.'], null, D3C8),
+    TN(9, 'Một khu vườn hình thoi có độ dài hai đường chéo lần lượt là $8\\ m$ và $6\\ m$. Khi đó, diện tích khu vườn là:',
+      ['$24\\ m^2$', '$12\\ m^2$', '$48\\ m^2$', '$36\\ m^2$'], 1,
+      ['$S=\\dfrac12\\cdot8\\cdot6=24\\ (m^2)$.'],
+      '[24,12,48,36].indexOf(8*6/2)+1'),
+    TN(10, 'Một thửa ruộng hình bình hành có cạnh $30\\ m$, chiều cao tương ứng $12\\ m$. Người ta trồng lúa trên mảnh ruộng, năng suất lúa là $0{,}8\\ kg/m^2$. Tính sản lượng lúa thu hoạch được của thửa ruộng đó.',
+      ['$228\\ kg$', '$288\\ kg$', '$360\\ kg$', '$144\\ kg$'], 2,
+      ['Diện tích: $30\\cdot12=360\\ (m^2)$.', 'Sản lượng: $360\\cdot0{,}8=288\\ (kg)$.'],
+      '[228,288,360,144].indexOf(Math.round(30*12*0.8))+1'),
+
+    TL(1, '(1,0 điểm)', 'Thực hiện phép tính:', [
+      S('a)', 'number', 7, 0.5, ['$(-14)+(-2)=-16$.', '$12-(-16)=28$.', '$35-28=7$.'], '35-(12-((-14)+(-2)))', { q: '$35-\\{12-[(-14)+(-2)]\\}$' }),
+      S('b)', 'number', 1979, 0.5, ['$4^3-56=8$; $10\\cdot8:2^3=10$; $10+2^3=18$; $2023^0=1$.', '$1997-18\\cdot1=1979$.'], '1997-(10*(4**3-56)/2**3+2**3)*2023**0', { q: '$1997-[10\\cdot(4^3-56):2^3+2^3]\\cdot2023^0$' })
+    ]),
+    TL(2, '(1,0 điểm)', 'Tìm $x$, biết:', [
+      S('a)', 'number', 25, 0.5, ['$118-x=217-124=93$.', '$x=118-93=25$.'], '118-(217-124)', { q: '$124+(118-x)=217$' }),
+      S('b)', 'number', 0, 0.5, ['$3^{x+2}+3^x=3^x\\cdot(3^2+1)=3^x\\cdot10=10$.', '$3^x=1=3^0$ nên $x=0$.'],
+        '(()=>{for(let x=0;x<20;x++)if(3**(x+2)+3**x===10)return x})()', { q: '$3^{x+2}+3^x=10$' })
+    ]),
+    TL(3, '(1,5 điểm)', 'Trong cuộc thi HSG cấp tỉnh có ba môn Toán, Văn, Anh; số học sinh tham gia như sau: Văn có 96 học sinh, Toán có 120 học sinh và Anh có 72 học sinh. Trong buổi tổng kết các bạn được phân công đứng thành hàng dọc sao cho mỗi hàng có số bạn thi mỗi môn bằng nhau. Hỏi có thể phân học sinh đứng thành ít nhất bao nhiêu hàng?', [
+      S('', 'number', 12, 1.5, ['Gọi $x$ là số học sinh mỗi môn trong một hàng: $96\\vdots x$; $120\\vdots x$; $72\\vdots x$. Số hàng ít nhất khi $x$ lớn nhất nên $x=\\text{ƯCLN}(96;120;72)$.', '$96=2^5\\cdot3$; $120=2^3\\cdot3\\cdot5$; $72=2^3\\cdot3^2$ nên ƯCLN $=2^3\\cdot3=24$.', 'Số hàng ít nhất: $96:24+120:24+72:24=4+5+3=12$ (hàng).'],
+        '(()=>{const g=(a,b)=>b?g(b,a%b):a;const x=g(g(96,120),72);return (96+120+72)/x})()', { q: 'Số hàng ít nhất' })
+    ]),
+    TL(4, '(2 điểm)', 'Trong mảnh vườn hình chữ nhật có chiều dài $6\\ m$, chiều rộng $4\\ m$, người ta trồng hoa hồng trong mảnh đất hình thoi như hình bên (mỗi đỉnh của hình thoi nằm chính giữa các cạnh của hình chữ nhật). Nếu mỗi mét vuông trồng được $3$ cây hoa thì cần bao nhiêu cây để trồng mảnh đất hình thoi đó?', [
+      S('', 'number', 36, 2, ['Hình thoi có hai đường chéo bằng hai kích thước của hình chữ nhật: $6\\ m$ và $4\\ m$.', 'Diện tích hình thoi: $\\dfrac12\\cdot6\\cdot4=12\\ (m^2)$.', 'Số cây hoa: $12\\cdot3=36$ (cây).'], '6*4/2*3', { q: 'Số cây hoa cần trồng' })
+    ], D3B4),
+    TL(5, '(0,5 điểm)', 'Cho $B=3+3^2+3^3+\\dots+3^{2014}+3^{2015}$. Chứng minh rằng $2B+3$ là một lũy thừa của $3$.', [
+      S('', 'self', 'self', 0.5, ['Nhân hai vế với 3: $3B=3^2+3^3+\\dots+3^{2015}+3^{2016}$.', 'Lấy $3B-B$: $2B=3^{2016}-3$.', 'Suy ra $2B+3=3^{2016}$, là một lũy thừa của 3.'],
+        '(()=>{let s=0n;for(let i=1n;i<=2015n;i++)s+=3n**i;return 2n*s+3n===3n**2016n})()')
+    ])
+  ];
+
+  var D4C8 = '<svg viewBox="0 0 300 235" width="280" role="img" aria-label="Tam giác đều cạnh 3 đơn vị được chia lưới thành 9 tam giác đều nhỏ cạnh 1">' +
+    '<g ' + G + ' stroke-linejoin="round"><polygon points="150,12 30,220 270,220"/>' +
+    '<path d="M70,150.7 L230,150.7 M110,81.4 L190,81.4 M110,220 L70,150.7 M190,220 L110,81.4 M190,220 L230,150.7 M110,220 L190,81.4" stroke-width="1.5"/></g></svg>';
+
+  var D4C9 = '<svg viewBox="0 0 520 150" width="520" role="img" aria-label="Bốn hình: a) lá cờ đỏ sao vàng; b) chữ P; c) lá cỏ ba lá; d) biển cấm">' +
+    '<rect x="15" y="25" width="110" height="75" fill="#d62828"/><polygon points="70,40 76,59 96,59 80,70 86,89 70,77 54,89 60,70 44,59 64,59" fill="#ffd60a"/>' +
+    '<text x="215" y="102" font-size="90" font-weight="bold" font-family="serif" text-anchor="middle" fill="#7b1e1e">P</text>' +
+    '<g fill="#3bb143"><circle cx="330" cy="45" r="22"/><circle cx="308" cy="72" r="22"/><circle cx="352" cy="72" r="22"/><polygon points="326,70 334,70 338,110 322,110"/></g>' +
+    '<circle cx="450" cy="62" r="40" fill="none" stroke="#d62828" stroke-width="9"/><line x1="422" y1="34" x2="478" y2="90" stroke="#d62828" stroke-width="9"/>' +
+    '<g ' + T + ' text-anchor="middle"><text x="70" y="130">a)</text><text x="215" y="130">b)</text><text x="330" y="130">c)</text><text x="450" y="130">d)</text></g></svg>';
+
+  var D4B4 = '<svg viewBox="0 0 300 150" width="300" role="img" aria-label="Bãi cỏ hình chữ nhật dài 16 m, rộng 8 m; ở giữa là hồ nước hình thoi diện tích 6 m²">' +
+    '<g ' + G + ' stroke-linejoin="round"><rect x="30" y="25" width="240" height="110" fill="#8fe388" stroke="currentColor"/><polygon points="150,60 195,85 150,110 105,85" fill="#4a7bc8"/></g>' +
+    '<g ' + T + ' text-anchor="middle"><text x="150" y="18">16 m</text><text x="150" y="90" fill="#fff">6 m²</text></g><g ' + T + '><text x="276" y="84">8 m</text></g></svg>';
+
+  // ================= ĐỀ 4 =================
+  var de4 = [
+    TN(1, 'Biến đổi nào sau đây là <b>sai</b>?',
+      ['$a-b-c=a-(b+c)$', '$a(b+c)=ac+ab$', '$a-(b-c)=a-b-c$', '$a-(-b)=a+b$'], 3,
+      ['Bỏ ngoặc có dấu "$-$" đằng trước thì đổi dấu mọi số hạng trong ngoặc.', 'Đúng ra $a-(b-c)=a-b+c$, nên đáp án C sai.'],
+      '(()=>{const a=7,b=3,c=2;return [a-b-c===a-(b+c),a*(b+c)===a*c+a*b,a-(b-c)===a-b-c,a-(-b)===a+b].findIndex(t=>!t)+1})()'),
+    TN(2, 'Tập hợp $M=\\{x\\mid12\\le x\\le15;\\ x\\in ℕ\\}$ còn được viết là:',
+      ['$M=\\{12;13;14\\}$', '$M=\\{12;14;15\\}$', '$M=\\{12;13;14;15\\}$', '$M=\\{13;14\\}$'], 3,
+      ['$12\\le x\\le15$ nên $x$ nhận các giá trị $12;13;14;15$.']),
+    TN(3, 'Kết quả sắp xếp các số $-4;-98;5;-100;12;0$ theo thứ tự giảm dần là:',
+      ['$-100;-98;-4;0;5;12$', '$12;5;-4;-98;-100$', '$12;5;0;-4;-98;-100$', '$-100;-98;-4;5;12$'], 3,
+      ['Số nguyên dương lớn hơn 0 và lớn hơn số nguyên âm: $12>5>0$.', 'Với số âm, giá trị tuyệt đối càng nhỏ thì số càng lớn: $-4>-98>-100$.', 'Thứ tự giảm dần: $12;5;0;-4;-98;-100$.'],
+      '[[-100,-98,-4,0,5,12],[12,5,-4,-98,-100],[12,5,0,-4,-98,-100],[-100,-98,-4,5,12]].findIndex(a=>a.join()===[-4,-98,5,-100,12,0].sort((x,y)=>y-x).join())+1'),
+    TN(4, 'Có bao nhiêu bội chung lớn hơn $500$ và nhỏ hơn $1000$ của $4;12;22$?',
+      ['5', '2', '3', '4'], 4,
+      ['$4=2^2$; $12=2^2\\cdot3$; $22=2\\cdot11$ nên BCNN $=2^2\\cdot3\\cdot11=132$.', 'BC $=\\{0;132;264;396;528;660;792;924;1056;\\dots\\}$.', 'Các bội chung trong khoảng $(500;1000)$: $528;660;792;924$, có 4 số.'],
+      '["5","2","3","4"].indexOf(String([...Array(1000).keys()].filter(n=>n>500&&n%4==0&&n%12==0&&n%22==0).length))+1'),
+    TN(5, 'Tìm $x$, biết: $4x+6\\cdot(-125)=2\\cdot(-125)$.',
+      ['$x=50$', '$x=75$', '$x=100$', '$x=125$'], 4,
+      ['$4x=2\\cdot(-125)-6\\cdot(-125)=(2-6)\\cdot(-125)=(-4)\\cdot(-125)$.', '$4x=4\\cdot125$ nên $x=125$.'],
+      '[50,75,100,125].findIndex(x=>4*x+6*(-125)===2*(-125))+1'),
+    TN(6, 'Có bao nhiêu giá trị của chữ số $x$ để số $\\overline{53x7}$ chia hết cho $3$?',
+      ['5', '4', '3', '6'], 2,
+      ['$\\overline{53x7}\\vdots3$ khi $(5+3+x+7)=(15+x)\\vdots3$, tức $x\\vdots3$.', '$x\\in\\{0;3;6;9\\}$ nên có 4 giá trị.'],
+      '["5","4","3","6"].indexOf(String([...Array(10).keys()].filter(x=>(5+3+x+7)%3==0).length))+1'),
+    TN(7, 'Công ty Đại Lộc có lợi nhuận ở mỗi tháng trong quý I là $-60$ triệu đồng. Trong quý II, lợi nhuận của công ty là $40$ triệu đồng. Sau 6 tháng đầu năm, lợi nhuận của công ty Đại Lộc là bao nhiêu?',
+      ['$-60$ triệu', '$-40$ triệu', '$-20$ triệu', '$100$ triệu'], 3,
+      ['Theo lời giải của đề: lợi nhuận sau 6 tháng $=(-60)+40$.', '$(-60)+40=-(60-40)=-20$ (triệu).'],
+      '[-60,-40,-20,100].indexOf(-60+40)+1'),
+    TN(8, 'Trong hình vẽ sau có bao nhiêu tam giác đều?',
+      ['9', '12', '13', '15'], 3,
+      ['Tam giác đều cạnh 1: 9 tam giác.', 'Tam giác đều cạnh 2: 3 tam giác.', 'Tam giác đều cạnh 3: 1 tam giác.', 'Tổng cộng $9+3+1=13$ tam giác đều.'],
+      '[9,12,13,15].indexOf(9+3+1)+1', D4C8),
+    TN(9, 'Trong các hình dưới đây, hình nào có trục đối xứng?',
+      ['a), c), d)', 'a), c)', 'c), d)', 'a), b), d)'], 1,
+      ['Hình a (lá cờ), hình c (cỏ ba lá) và hình d (biển cấm) đều có trục đối xứng.', 'Chữ P ở hình b không có trục đối xứng.'], null, D4C9),
+    TN(10, 'Một mảnh vườn hình chữ nhật có diện tích là $3600\\ m^2$, chiều rộng $40\\ m$. Chu vi của mảnh vườn là:',
+      ['$130\\ m$', '$150\\ m$', '$260\\ m$', '$250\\ m$'], 3,
+      ['Chiều dài: $3600:40=90\\ (m)$.', 'Chu vi: $2\\cdot(90+40)=260\\ (m)$.'],
+      '[130,150,260,250].indexOf(2*(3600/40+40))+1'),
+
+    TL(1, '(1,0 điểm)', 'Thực hiện phép tính:', [
+      S('a)', 'number', 1800, 0.5, ['$3\\cdot9\\cdot30=18\\cdot45$ (vì $3\\cdot9\\cdot30=810=18\\cdot45$).', '$18\\cdot23+18\\cdot32+18\\cdot45=18\\cdot(23+32+45)=18\\cdot100=1800$.'], '9*2*23+18*32+3*9*30', { q: '$9\\cdot2\\cdot23+18\\cdot32+3\\cdot9\\cdot30$' }),
+      S('b)', 'number', 3, 0.5, ['$3^8:3^5=3^3=27$; $2023^0=1$; $(100-95)^2=5^2=25$.', '$27+1-25=3$.'], '3**8/3**5+2023**0-(100-95)**2', { q: '$3^8:3^5+2023^0-(100-95)^2$' })
+    ]),
+    TL(2, '(1,0 điểm)', 'Tìm $x$, biết:', [
+      S('a)', 'number', 16, 0.5, ['$x-9=77:11=7$.', '$x=7+9=16$.'], '77/11+9', { q: '$11\\cdot(x-9)=77$' }),
+      S('b)', 'number', 3, 0.5, ['$2^x+2^x\\cdot2^4=2^x\\cdot(1+16)=2^x\\cdot17=136$.', '$2^x=136:17=8=2^3$ nên $x=3$.'],
+        '(()=>{for(let x=0;x<20;x++)if(2**x+2**(x+4)===136)return x})()', { q: '$2^x+2^{x+4}=136$' })
+    ]),
+    TL(3, '(1,5 điểm)', 'Một trường THCS xếp hàng 20, 25, 30 đều dư 15 học sinh, nhưng xếp hàng 41 thì vừa đủ. Tính số học sinh của trường đó, biết rằng số học sinh của trường đó chưa đến 1000.', [
+      S('', 'number', 615, 1.5, ['Gọi số học sinh là $x$ ($x<1000$). Khi đó $(x-15)\\vdots20;25;30$ và $x\\vdots41$.', 'BCNN$(20;25;30)=2^2\\cdot5^2\\cdot3=300$ nên $x-15\\in\\{0;300;600;900;\\dots\\}$, suy ra $x\\in\\{15;315;615;915;\\dots\\}$.', 'Vì $x\\vdots41$ nên $x=615$ ($615=41\\cdot15$).'],
+        '(()=>{for(let x=1;x<1000;x++)if((x-15)%20==0&&(x-15)%25==0&&(x-15)%30==0&&x%41==0)return x})()', { q: 'Số học sinh của trường' })
+    ]),
+    TL(4, '(2 điểm)', 'Một công viên thiết kế hồ nước hình thoi có diện tích $6\\ m^2$. Để an toàn cho mọi người đến tham quan hồ nước, công ty đã trồng bãi cỏ xung quanh hồ nước, được bao quanh là hình chữ nhật với kích thước như hình vẽ.', [
+      S('a)', 'number', 122, 1, ['Diện tích hình chữ nhật: $16\\cdot8=128\\ (m^2)$.', 'Diện tích bãi cỏ: $128-6=122\\ (m^2)$.'], '16*8-6', { q: 'Tính diện tích của bãi cỏ (đơn vị m²)' }),
+      S('b)', 'number', 30500000, 1, ['Biết giá phủ kín $1\\ m^2$ là $250\\,000$ đồng.', 'Số tiền: $122\\cdot250\\,000=30\\,500\\,000$ (đồng). (Nhập số liền, không dấu chấm.)'], '122*250000', { q: 'Tính số tiền để phủ kín bãi cỏ, biết giá phủ kín $1\\ m^2$ là $250\\,000$ đồng (đơn vị đồng)' })
+    ], D4B4),
+    TL(5, '(0,5 điểm)', 'Tìm các số nguyên $x;y$ sao cho: $(x-2)\\cdot(y+1)=7$.', [
+      S('', 'text', '(-5;-2);(1;-8);(3;6);(9;0)', 0.5, ['$7=1\\cdot7=7\\cdot1=(-1)\\cdot(-7)=(-7)\\cdot(-1)$.', '$x-2\\in\\{-7;-1;1;7\\}$ thì $y+1\\in\\{-1;-7;7;1\\}$.', 'Các cặp $(x;y)$: $(-5;-2);(1;-8);(3;6);(9;0)$.'],
+        '(()=>{const r=[];for(let x=-20;x<=20;x++)for(let y=-20;y<=20;y++)if((x-2)*(y+1)===7)r.push("("+x+";"+y+")");return r.join(";")})()', { q: 'Nhập tất cả các cặp $(x;y)$ theo thứ tự $x$ tăng dần, ví dụ: (1;2);(3;4)', hint: '(x;y);(x;y);...' })
+    ])
+  ];
+
   window.EXAMS = [
     { id: 1, title: 'Đề thi học kì I — Đề số 1', minutes: 90, items: de1 },
-    { id: 2, title: 'Đề thi học kì I — Đề số 2', minutes: 90, items: de2 }
+    { id: 2, title: 'Đề thi học kì I — Đề số 2', minutes: 90, items: de2 },
+    { id: 3, title: 'Đề thi học kì I — Đề số 3', minutes: 90, items: de3 },
+    { id: 4, title: 'Đề thi học kì I — Đề số 4', minutes: 90, items: de4 }
   ];
 })();
