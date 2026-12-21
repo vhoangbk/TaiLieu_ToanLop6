@@ -336,10 +336,89 @@
     ])
   ];
 
+
+  var D5C7 = '<svg viewBox="0 0 200 200" width="200" role="img" aria-label="Lưới 4 x 4 ô vuông, mỗi ô cạnh 1">' +
+    '<g ' + G + ' stroke-width="1.5"><rect x="10" y="10" width="180" height="180"/>' +
+    '<path d="M55 10 v180 M100 10 v180 M145 10 v180 M10 55 h180 M10 100 h180 M10 145 h180"/></g></svg>';
+
+  var D5C9 = '<div class="letters" aria-label="Các chữ cái A, B, G, H, E, F">A&nbsp;&nbsp;B&nbsp;&nbsp;G&nbsp;&nbsp;H&nbsp;&nbsp;E&nbsp;&nbsp;F</div>';
+
+  var D5C10 = '<svg viewBox="0 0 300 180" width="300" role="img" aria-label="Khu vườn hình chữ nhật 30 m x 25 m, ở giữa có bồn hoa hình thoi hai đường chéo 3 m và 4 m">' +
+    '<g ' + G + '><rect x="10" y="10" width="280" height="160"/><polygon points="150,70 180,90 150,110 120,90"/></g></svg>';
+
+  var D5B4 = '<svg viewBox="0 0 300 220" width="300" role="img" aria-label="Sân gồm một hình vuông lớn bên phải và hai hình vuông nhỏ bằng nhau xếp chồng bên trái">' +
+    '<g ' + G + '><rect x="10" y="10" width="280" height="200"/><line x1="110" y1="10" x2="110" y2="210"/><line x1="10" y1="110" x2="110" y2="110"/></g></svg>';
+
+  // ================= ĐỀ 5 =================
+  var de5 = [
+    TN(1, 'Trong các khẳng định sau, khẳng định nào đúng?',
+      ['$0\\in ℕ^*$', '$0{,}5\\in ℕ$', '$15\\in ℕ$', '$\\dfrac32\\in ℕ$'], 3,
+      ['$ℕ=\\{0;1;2;3;4;\\dots\\}$ nên $15\\in ℕ$.', '$0\\notin ℕ^*$; $0{,}5$ và $\\dfrac32$ không phải số tự nhiên.']),
+    TN(2, 'Tập hợp các chữ số của số $2022$ là:',
+      ['$\\{2;0;2;2\\}$', '$\\{2;0\\}$', '$\\{2\\}$', '$\\{0\\}$'], 2,
+      ['Mỗi phần tử của tập hợp chỉ được liệt kê một lần.', 'Số $2022$ có hai chữ số khác nhau là $2$ và $0$ nên tập hợp là $\\{2;0\\}$.']),
+    TN(3, 'Tìm ước chung lớn nhất của $36$ và $120$.',
+      ['ƯCLN$(36,120)=6$', 'ƯCLN$(36,120)=12$', 'ƯCLN$(36,120)=18$', 'ƯCLN$(36,120)=36$'], 2,
+      ['$36=2^2\\cdot3^2$; $120=2^3\\cdot3\\cdot5$.', 'Thừa số chung với số mũ nhỏ nhất: $2^2$ và $3$, nên ƯCLN $=2^2\\cdot3=12$.', '(Đáp án gốc trong PDF ghi nhầm là $6$; đáp số đúng là $12$.)'],
+      '[6,12,18,36].indexOf((function g(a,b){return b?g(b,a%b):a})(36,120))+1'),
+    TN(4, 'Kết quả phép tính $(-46)+72-172+(-54)$ là:',
+      ['$-200$', '$0$', '$100$', '$200$'], 1,
+      ['Nhóm: $(-46-54)+(72-172)$.', '$=-100-100=-200$.'],
+      '[-200,0,100,200].indexOf(-46+72-172-54)+1'),
+    TN(5, 'Số nào chia hết cho cả $2;3;5;9$ trong các số sau?',
+      ['$6400$', '$3195$', '$6480$', '$9036$'], 3,
+      ['Chia hết cho $2$ và $5$ thì tận cùng là $0$: loại $3195$ và $9036$.', '$6+4+0+0=10$ không chia hết cho $9$, loại $6400$.', '$6+4+8+0=18$ chia hết cho $9$ (và $3$) nên chọn $6480$.'],
+      '[6400,3195,6480,9036].findIndex(n=>n%2==0&&n%3==0&&n%5==0&&n%9==0)+1'),
+    TN(6, 'Sắp xếp các số sau theo thứ tự tăng dần: $-3;-99;3;-5;12;-18$.',
+      ['$-99;-18;-5;-3;12$', '$-99;-18;-5;3;12$', '$12;3;-3;-5;-18;-99$', '$-99;-18;-5;-3;3;12$'], 4,
+      ['Số âm: $-99<-18<-5<-3$.', 'Số dương: $3<12$, và mọi số dương lớn hơn số âm.', 'Thứ tự tăng dần: $-99;-18;-5;-3;3;12$.'],
+      '[[-99,-18,-5,-3,12],[-99,-18,-5,3,12],[12,3,-3,-5,-18,-99],[-99,-18,-5,-3,3,12]].findIndex(a=>a.join()===[-3,-99,3,-5,12,-18].sort((x,y)=>x-y).join())+1'),
+    TN(7, 'Có tất cả bao nhiêu hình vuông được vẽ trong hình?',
+      ['16', '25', '27', '30'], 4,
+      ['Hình vuông cạnh $1$: $16$; cạnh $2$: $9$; cạnh $3$: $4$; cạnh $4$: $1$.', 'Tổng: $16+9+4+1=30$ hình vuông.'],
+      '[16,25,27,30].indexOf(16+9+4+1)+1', D5C7),
+    TN(8, 'Hình bình hành có độ dài một cạnh $10\\ cm$ và chiều cao tương ứng $5\\ cm$ thì diện tích của hình bình hành đó gấp mấy lần diện tích của hình vuông có cạnh $5\\ cm$?',
+      ['$2$', '$3$', '$4$', '$5$'], 1,
+      ['Diện tích hình bình hành: $10\\cdot5=50\\ (cm^2)$.', 'Diện tích hình vuông: $5\\cdot5=25\\ (cm^2)$.', '$50:25=2$ (lần).'],
+      '[2,3,4,5].indexOf((10*5)/(5*5))+1'),
+    TN(9, 'Trong các hình dưới đây, hình nào có trục đối xứng?',
+      ['A, B, E', 'H, E', 'A, H, E', 'B, H'], 3,
+      ['Các chữ $A$, $H$, $E$ đều có trục đối xứng ($A$, $H$: trục dọc; $E$: trục ngang; $H$ còn có trục ngang).', 'Các chữ $B$, $G$, $F$ không có trục đối xứng.'], null, D5C9),
+    TN(10, 'Một khu vườn hình chữ nhật có chiều dài $30\\ m$ và chiều rộng $25\\ m$. Ở giữa khu vườn người ta xây một bồn hoa hình thoi có độ dài hai đường chéo là $3\\ m$ và $4\\ m$. Tính diện tích phần còn lại của khu vườn?',
+      ['$750\\ m^2$', '$744\\ m^2$', '$756\\ m^2$', '$700\\ m^2$'], 2,
+      ['Diện tích khu vườn: $30\\cdot25=750\\ (m^2)$.', 'Diện tích bồn hoa hình thoi: $\\dfrac12\\cdot3\\cdot4=6\\ (m^2)$.', 'Phần còn lại: $750-6=744\\ (m^2)$.'],
+      '[750,744,756,700].indexOf(30*25-3*4/2)+1', D5C10),
+
+    TL(1, '(1,0 điểm)', 'Thực hiện phép tính:', [
+      S('a)', 'number', 24, 0.5, ['$23-6=17$; $119-17=102$.', '$2448:102=24$.'], '2448/(119-(23-6))', { q: '$2448:[119-(23-6)]$' }),
+      S('b)', 'number', 6400, 0.5, ['$87\\cdot3^3-23\\cdot3^3=3^3\\cdot(87-23)=27\\cdot64$.', '$27\\cdot64+64\\cdot73=64\\cdot(27+73)=64\\cdot100=6400$.'], '87*3**3+64*73-23*3**3', { q: '$87\\cdot3^3+64\\cdot73-23\\cdot3^3$' })
+    ]),
+    TL(2, '(1,0 điểm)', 'Tìm $x$, biết:', [
+      S('a)', 'number', 53, 0.5, ['$4x+15=272-45=227$.', '$4x=227-15=212$ nên $x=212:4=53$.'], '(272-45-15)/4', { q: '$272-(4x+15)=45$' }),
+      S('b)', 'number', 2, 0.5, ['$5^x+5^x\\cdot5^2=5^x\\cdot(1+25)=5^x\\cdot26=650$.', '$5^x=650:26=25=5^2$ nên $x=2$.'],
+        '(()=>{for(let x=0;x<20;x++)if(5**x+5**(x+2)===650)return x})()', { q: '$5^x+5^{x+2}=650$' })
+    ]),
+    TL(3, '(1,5 điểm)', 'Tìm số tự nhiên $x$, biết:', [
+      S('a)', 'number', 1386, 0.75, ['$x$ nhỏ nhất khác $0$ và $x\\vdots126$, $x\\vdots198$ nên $x=\\text{BCNN}(126;198)$.', '$126=2\\cdot3^2\\cdot7$; $198=2\\cdot3^2\\cdot11$.', 'BCNN $=2\\cdot3^2\\cdot7\\cdot11=1386$. (Lời giải gốc ghi nhầm $1286$, đáp số đúng là $1386$.)'],
+        '(()=>{for(let x=1;;x++)if(x%126==0&&x%198==0)return x})()', { q: '$x$ nhỏ nhất khác $0$ và $x\\vdots126$; $x\\vdots198$' }),
+      S('b)', 'set', '{6;10;15}', 0.75, ['$90\\vdots x$ và $150\\vdots x$ nên $x\\in\\text{ƯC}(90;150)$.', 'ƯCLN$(90;150)=2\\cdot3\\cdot5=30$ nên ƯC$=\\text{Ư}(30)=\\{1;2;3;5;6;10;15;30\\}$.', 'Vì $5<x<30$ nên $x\\in\\{6;10;15\\}$.'],
+        '[...Array(31).keys()].filter(x=>x>5&&x<30&&90%x==0&&150%x==0).join(";")', { q: '$90\\vdots x$; $150\\vdots x$ và $5<x<30$', hint: '{a;b;c}' })
+    ]),
+    TL(4, '(2 điểm)', 'Bác An muốn lát sân phía trước nhà. Sân nhà có hình vẽ bên (một hình vuông lớn và hai hình vuông nhỏ bằng nhau). Biết hình vuông lớn có chu vi là $16\\ m$, hai hình vuông nhỏ bằng nhau có chu vi là $8\\ m$. Bác muốn lát sân bằng các viên gạch hình vuông có cạnh dài $20\\ cm$, giá mỗi viên gạch là $6000$ đồng. Tính số tiền bác An cần để mua đủ gạch lát toàn bộ sân nhà? (Mạch vữa giữa các viên gạch không đáng kể.)', [
+      S('', 'number', 3600000, 2, ['Cạnh hình vuông lớn: $16:4=4\\ (m)$, diện tích $4\\cdot4=16\\ (m^2)$.', 'Cạnh hình vuông nhỏ: $8:4=2\\ (m)$, diện tích $2\\cdot2=4\\ (m^2)$; hai hình nhỏ: $8\\ m^2$.', 'Diện tích sân: $16+8=24\\ (m^2)$.', 'Diện tích một viên gạch: $20\\cdot20=400\\ (cm^2)=0{,}04\\ (m^2)$.', 'Số viên gạch: $24:0{,}04=600$ (viên).', 'Số tiền: $600\\cdot6000=3\\,600\\,000$ (đồng). (Nhập số liền, không dấu chấm.)'],
+        '((16/4)**2+2*(8/4)**2)/(0.2*0.2)*6000', { q: 'Số tiền cần để mua đủ gạch (đơn vị đồng)' })
+    ], D5B4),
+    TL(5, '(0,5 điểm)', 'Chứng minh rằng với mọi số tự nhiên $n$ thì $7n+10$ và $5n+7$ là các số nguyên tố cùng nhau.', [
+      S('', 'self', 'self', 0.5, ['Gọi $d=\\text{ƯCLN}(7n+10;5n+7)$, khi đó $(7n+10)\\vdots d$ và $(5n+7)\\vdots d$.', 'Suy ra $5(7n+10)-7(5n+7)\\vdots d$, tức $(35n+50-35n-49)\\vdots d$.', '$1\\vdots d$ nên $d=1$. Vậy $7n+10$ và $5n+7$ nguyên tố cùng nhau.'],
+        '(()=>{const g=(a,b)=>b?g(b,a%b):a;for(let n=0;n<500;n++)if(g(7*n+10,5*n+7)!==1)return false;return true})()')
+    ])
+  ];
+
   window.EXAMS = [
     { id: 1, title: 'Đề thi học kì I — Đề số 1', minutes: 90, items: de1 },
     { id: 2, title: 'Đề thi học kì I — Đề số 2', minutes: 90, items: de2 },
     { id: 3, title: 'Đề thi học kì I — Đề số 3', minutes: 90, items: de3 },
-    { id: 4, title: 'Đề thi học kì I — Đề số 4', minutes: 90, items: de4 }
+    { id: 4, title: 'Đề thi học kì I — Đề số 4', minutes: 90, items: de4 },
+    { id: 5, title: 'Đề thi học kì I — Đề số 5', minutes: 90, items: de5 }
   ];
 })();
