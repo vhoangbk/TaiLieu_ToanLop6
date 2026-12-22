@@ -38,3 +38,14 @@ test('một ý sai trừ đúng điểm của ý đó', () => {
   assert.equal(scoreExam(d1, a, m).total, 9.5);
 });
 test('định dạng điểm', () => { assert.equal(fmt(7.5), '7,5'); assert.equal(fmt(10), '10'); });
+test('điểm từng phần tính từ dữ liệu đề (đề 1: 4+6, đề 7: 3+7)', () => {
+  const { partMax } = require('../web/js/exam-score.js');
+  assert.deepEqual(partMax(d1), { tn: 4, tl: 6 });
+  const d7 = win.EXAMS.find(e => e.id === 7);
+  assert.deepEqual(partMax(d7), { tn: 3, tl: 7 });
+  assert.equal(maxScore(d7), 10);
+  const KEY7 = [2, 4, 1, 3, 4, 1, 4, 4, 1, 3, 2, 4], a = {}, m = {};
+  KEY7.forEach((v, i) => { a['tn' + (i + 1) + ':0'] = String(v); });
+  d7.items.filter(i => i.part === 'tl').forEach(it => it.subs.forEach((s, si) => { if (s.type === 'self') m[it.id + ':' + si] = true; else a[it.id + ':' + si] = s.answer; }));
+  assert.equal(scoreExam(d7, a, m).total, 10);
+});

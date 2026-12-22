@@ -32,8 +32,15 @@
     return c / 100;
   }
 
+  // Điểm tối đa từng phần: { tn, tl } (đề 1–6: 4 và 6; đề 7: 3 và 7)
+  function partMax(exam) {
+    var r = { tn: 0, tl: 0 };
+    exam.items.forEach(function (it) { it.subs.forEach(function (s) { r[it.part] += Math.round(s.points * 100); }); });
+    return { tn: r.tn / 100, tl: r.tl / 100 };
+  }
+
   function fmt(n) { return String(Math.round(n * 100) / 100).replace('.', ','); }
 
-  var api = { scoreExam: scoreExam, maxScore: maxScore, fmt: fmt, keyOf: keyOf };
+  var api = { scoreExam: scoreExam, maxScore: maxScore, partMax: partMax, fmt: fmt, keyOf: keyOf };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ExamScore = api;
 })(typeof window !== 'undefined' ? window : this);

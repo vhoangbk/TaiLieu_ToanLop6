@@ -63,7 +63,7 @@ function validateExams(exams) {
       });
     }
     if (tot !== 1000) e.push(`đề ${ex.id}: tổng điểm ${tot / 100} ≠ 10`);
-    if (tn !== 400) e.push(`đề ${ex.id}: điểm trắc nghiệm ${tn / 100} ≠ 4`);
+    if (tn < 100 || tn > 500) e.push(`đề ${ex.id}: điểm trắc nghiệm ${tn / 100} ngoài khoảng 1–5`);
   }
   return e;
 }

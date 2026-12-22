@@ -476,12 +476,80 @@
     ])
   ];
 
+  // ================= ĐỀ 7 =================
+  // Đề 7: 12 câu TN (0,25 đ/câu = 3 đ) + 5 bài tự luận (7 đ). Bản gốc ghi "TN 4 điểm" nhưng tự luận đã 7 điểm nên TN chỉ có thể là 3 điểm.
+  function TN3(no, prompt, choices, ans, steps, verify, fig) {
+    return { id: 'tn' + no, part: 'tn', title: 'Câu ' + no, prompt: prompt, figure: fig || '',
+      subs: [S('', 'choice', ans, 0.25, steps, verify, { choices: choices })] };
+  }
+  var D7B4 = '<svg viewBox="0 0 400 250" width="400" role="img" aria-label="Mảnh sân hình chữ L: AB = 20 m, BC = 4 m, EF = 5 m, FA = 14 m">' +
+    '<g ' + G + ' stroke-linejoin="round"><polygon points="50,220 330,220 330,164 120,164 120,24 50,24"/></g>' +
+    '<g ' + T + ' text-anchor="middle"><text x="85" y="17">5 m</text><text x="190" y="240">20 m</text></g>' +
+    '<g ' + T + ' text-anchor="end"><text x="42" y="126">14 m</text><text x="42" y="20">F</text><text x="42" y="232">A</text></g>' +
+    '<g ' + T + '><text x="336" y="196">4 m</text><text x="124" y="18">E</text><text x="100" y="160">D</text><text x="336" y="162">C</text><text x="336" y="234">B</text></g></svg>';
+
+  var de7 = [
+    TN3(1, 'Cho tập hợp $A=\\{x\\in\\mathbb{N}\\mid 3<x<10\\}$. Số phần tử của tập hợp $A$ là:', ['5 phần tử', '6 phần tử', '7 phần tử', '8 phần tử'], 2,
+      ['$A=\\{4;5;6;7;8;9\\}$.', 'Vậy $A$ có 6 phần tử.'], '[5,6,7,8].indexOf([4,5,6,7,8,9].length)+1'),
+    TN3(2, 'Tổng của số tự nhiên bé nhất có ba chữ số và số tự nhiên lớn nhất có bốn chữ số là:', ['$1999$', '$9100$', '$1099$', '$10\\,099$'], 4,
+      ['Số bé nhất có ba chữ số là $100$; số lớn nhất có bốn chữ số là $9999$.', '$100+9999=10\\,099$.'], '[1999,9100,1099,10099].indexOf(100+9999)+1'),
+    TN3(3, 'Cho hai số nguyên $a,b$ thỏa mãn $a+b=-1$. Tích $a\\cdot b$ lớn nhất là:', ['$0$', '$1$', '$-2$', '$-1$'], 1,
+      ['Nếu $a,b$ cùng dấu thì cả hai âm (vì tổng âm) nên $a+b\\le-2$: không thỏa mãn.', 'Nếu trái dấu thì $a\\cdot b<0$.', 'Nếu một số bằng 0 thì số kia bằng $-1$ và $a\\cdot b=0$. Vậy tích lớn nhất bằng $0$.'],
+      '(()=>{let m=-1e9;for(let a=-50;a<=50;a++)m=Math.max(m,a*(-1-a));return [0,1,-2,-1].indexOf(m)+1})()'),
+    TN3(4, 'Lũy thừa $(-3)^3$ có giá trị bằng', ['$27$', '$9$', '$-27$', '$-9$'], 3,
+      ['$(-3)^3=(-3)\\cdot(-3)\\cdot(-3)=-27$.'], '[27,9,-27,-9].indexOf((-3)**3)+1'),
+    TN3(5, 'Sắp xếp các số nguyên $3;-13;17;-5;0$ theo thứ tự tăng dần là:', ['$-5;-13;0;3;17$', '$0;-13;-5;3;17$', '$17;3;0;-5;-13$', '$-13;-5;0;3;17$'], 4,
+      ['Số âm nhỏ hơn $0$, $0$ nhỏ hơn số dương; trong hai số âm, số có giá trị tuyệt đối lớn hơn thì nhỏ hơn.', 'Thứ tự tăng dần: $-13;-5;0;3;17$.'], null),
+    TN3(6, 'Hoa gấp được $97$ ngôi sao và xếp vào các hộp, mỗi hộp $8$ ngôi sao. Số ngôi sao còn lại thừa không xếp vào hộp là:', ['1 ngôi sao', '5 ngôi sao', '6 ngôi sao', '2 ngôi sao'], 1,
+      ['$97:8=12$ dư $1$.', 'Vậy còn thừa 1 ngôi sao.'], '[1,5,6,2].indexOf(97%8)+1'),
+    TN3(7, 'Diện tích của hình vuông có độ dài cạnh $a=4\\cdot5+2^2\\cdot(8-3)\\ (cm)$ là:', ['$160\\ cm^2$', '$400\\ cm^2$', '$40\\ cm^2$', '$1600\\ cm^2$'], 4,
+      ['$a=20+4\\cdot5=20+20=40\\ (cm)$.', 'Diện tích: $40^2=1600\\ (cm^2)$.'], '[160,400,40,1600].indexOf((4*5+2**2*(8-3))**2)+1'),
+    TN3(8, 'Hình bình hành không có tính chất nào dưới đây?', ['Hai cạnh đối bằng nhau', 'Hai cạnh đối song song với nhau', 'Chu vi bằng chu vi hình chữ nhật', 'Bốn cạnh bằng nhau'], 4,
+      ['Hình bình hành có các cạnh đối song song và bằng nhau.', 'Bốn cạnh chưa chắc bằng nhau (đó là tính chất của hình thoi).'], null),
+    TN3(9, 'Một đoàn khách du lịch gồm $52$ người muốn qua sông nhưng mỗi chiếc thuyền chỉ chở được $6$ người (kể cả người lái thuyền). Hỏi cần ít nhất bao nhiêu thuyền để chở hết số khách?', ['9 thuyền', '10 thuyền', '11 thuyền', '12 thuyền'], 1,
+      ['$52:6=8$ dư $4$.', 'Còn $4$ người nữa nên cần thêm một thuyền: $8+1=9$ thuyền.'], '[9,10,11,12].indexOf(Math.ceil(52/6))+1'),
+    TN3(10, 'Trong các câu sau, câu nào đúng?', ['Tam giác đều có 6 trục đối xứng.', 'Hình chữ nhật có hai kích thước khác nhau có 4 trục đối xứng.', 'Hình thang cân, góc ở đáy khác $90^\\circ$, có đúng một trục đối xứng.', 'Hình bình hành có hai trục đối xứng.'], 3,
+      ['Tam giác đều có 3 trục đối xứng (A sai).', 'Hình chữ nhật có hai kích thước khác nhau có 2 trục đối xứng (B sai).', 'Hình thang cân có đúng một trục đối xứng (C đúng).', 'Hình bình hành không có trục đối xứng (D sai).'], null),
+    TN3(11, 'Tổng hai số nguyên tố bằng $8$. Tích hai số đó là', ['$7$', '$15$', '$10$', '$12$'], 2,
+      ['Hai số nguyên tố có tổng bằng $8$ là $3$ và $5$.', 'Tích: $3\\cdot5=15$.'],
+      '(()=>{const p=n=>n>1&&[...Array(n).keys()].every(d=>d<2||n%d);for(let a=2;a<8;a++)if(p(a)&&p(8-a))return [7,15,10,12].indexOf(a*(8-a))+1})()'),
+    TN3(12, 'Trong các phát biểu dưới đây, phát biểu nào đúng?', ['Tam giác đều $ABC$ là hình có tâm đối xứng.', 'Hình bình hành $MNPQ$ luôn nhận $MP$ làm trục đối xứng.', 'Hình bình hành luôn có 4 trục đối xứng.', 'Hình thang cân luôn có trục đối xứng.'], 4,
+      ['Tam giác đều có trục đối xứng nhưng không có tâm đối xứng (A sai).', 'Hình bình hành không có trục đối xứng (B, C sai).', 'Hình thang cân luôn có một trục đối xứng (D đúng).', 'Lưu ý: bảng đáp án gốc ghi B nhưng lời giải gốc chọn D, và D mới đúng.'], null),
+
+    TL(1, '(1,5 điểm)', 'Thực hiện phép tính:', [
+      S('a)', 'number', 100, 0.75, ['$152-274-(-248)+(-26)=152-274+248-26$.', '$=(152+248)-(274+26)=400-300=100$.'], '152-274-(-248)+(-26)', { q: '$152-274-(-248)+(-26)$' }),
+      S('b)', 'number', -73, 0.75, ['$87-37=50$ nên $50:(-5)=-10$.', '$19-26=-7$ và $(-3)^2=9$ nên $(-7)\\cdot9=-63$.', '$-10+(-63)=-73$.'], '(87-37)/(-5)+(19-26)*(-3)**2', { q: '$(87-37):(-5)+(19-26)\\cdot(-3)^2$' })
+    ]),
+    TL(2, '(1,5 điểm)', 'Tìm $x$ (số nguyên), biết:', [
+      S('a)', 'number', 1, 0.75, ['$23-32=-9$ nên $(-4)\\cdot x-5=-9$.', '$(-4)\\cdot x=-9+5=-4$.', '$x=(-4):(-4)=1$.'],
+        '(()=>{for(let x=-50;x<=50;x++)if((-4)*x-5===23-32)return x})()', { q: '$(-4)\\cdot x-5=23-32$' }),
+      S('b)', 'number', -17, 0.75, ['$(-5)^2+2\\cdot(-4)=25-8=17$ nên $(-34):x+15=17$.', '$(-34):x=17-15=2$.', '$x=(-34):2=-17$.'],
+        '(()=>{for(let x=-50;x<=50;x++)if(x&&(-34)/x+15===25+2*(-4))return x})()', { q: '$(-34):x+15=(-5)^2+2\\cdot(-4)$' })
+    ]),
+    TL(3, '(1,5 điểm)', 'Một đoàn y tế Hải Phòng vào tăng cường cho thành phố Đà Nẵng trong dịp phòng chống covit 19 gồm $72$ bác sĩ và $120$ điều dưỡng viên. Hỏi có thể chia đoàn y tế thành nhiều nhất bao nhiêu tổ (số bác sĩ và điều dưỡng viên được chia đều vào các tổ). Khi đó số bác sĩ và điều dưỡng viên của mỗi tổ là bao nhiêu?', [
+      S('a)', 'number', 24, 0.5, ['Số tổ là ước chung của $72$ và $120$; nhiều nhất nên là ƯCLN$(72;120)$.', '$72=2^3\\cdot3^2$; $120=2^3\\cdot3\\cdot5$ nên ƯCLN $=2^3\\cdot3=24$.'],
+        '(()=>{const g=(a,b)=>b?g(b,a%b):a;return g(72,120)})()', { q: 'Số tổ nhiều nhất có thể chia' }),
+      S('b)', 'number', 3, 0.5, ['Số bác sĩ mỗi tổ: $72:24=3$.'], '72/24', { q: 'Số bác sĩ của mỗi tổ' }),
+      S('c)', 'number', 5, 0.5, ['Số điều dưỡng viên mỗi tổ: $120:24=5$.'], '120/24', { q: 'Số điều dưỡng viên của mỗi tổ' })
+    ]),
+    TL(4, '(2,0 điểm)', 'Một mảnh sân nhà có hình dạng và kích thước như hình vẽ dưới đây.', [
+      S('a)', 'number', 68, 0.5, ['$CD=20-5=15\\ (m)$ và $DE=14-4=10\\ (m)$.', 'Chu vi: $AB+BC+CD+DE+EF+FA=20+4+15+10+5+14=68\\ (m)$.'], '20+4+(20-5)+(14-4)+5+14', { q: 'Tính chu vi mảnh sân (đơn vị m)' }),
+      S('a)', 'number', 130, 0.5, ['Chia mảnh sân thành hai hình chữ nhật: $10\\cdot5=50\\ (m^2)$ và $20\\cdot4=80\\ (m^2)$.', 'Diện tích: $50+80=130\\ (m^2)$.'], '(14-4)*5+20*4', { q: 'Tính diện tích mảnh sân (đơn vị m²)' }),
+      S('b)', 'number', 3250, 1, ['Diện tích một viên gạch: $20\\cdot20=400\\ (cm^2)=0{,}04\\ (m^2)$.', 'Số viên gạch: $130:0{,}04=3250$ (viên).'], '130/(0.2*0.2)', { q: 'Nếu lát sân bằng những viên gạch hình vuông có cạnh $20\\ cm$ thì cần bao nhiêu viên gạch?' })
+    ], D7B4),
+    TL(5, '(0,5 điểm)', 'Chứng minh rằng $A=1+5+5^2+\\dots+5^{402}+5^{403}+5^{404}$ chia hết cho $31$.', [
+      S('', 'self', 'self', 0.5, ['Nhóm 3 số hạng liên tiếp: $A=(1+5+5^2)+(5^3+5^4+5^5)+\\dots+(5^{402}+5^{403}+5^{404})$.', 'Mỗi nhóm bằng $5^k\\cdot(1+5+5^2)=5^k\\cdot31$.', '$A=31\\cdot(1+5^3+\\dots+5^{402})$ nên $A\\vdots31$.'],
+        '(()=>{let s=0n;for(let i=0n;i<=404n;i++)s+=5n**i;return s%31n===0n})()')
+    ])
+  ];
+
   window.EXAMS = [
     { id: 1, title: 'Đề thi học kì I — Đề số 1', minutes: 90, items: de1 },
     { id: 2, title: 'Đề thi học kì I — Đề số 2', minutes: 90, items: de2 },
     { id: 3, title: 'Đề thi học kì I — Đề số 3', minutes: 90, items: de3 },
     { id: 4, title: 'Đề thi học kì I — Đề số 4', minutes: 90, items: de4 },
     { id: 5, title: 'Đề thi học kì I — Đề số 5', minutes: 90, items: de5 },
-    { id: 6, title: 'Đề thi học kì I — Đề số 6', minutes: 90, items: de6 }
+    { id: 6, title: 'Đề thi học kì I — Đề số 6', minutes: 90, items: de6 },
+    { id: 7, title: 'Đề thi học kì I — Đề số 7', minutes: 90, items: de7 }
   ];
 })();
