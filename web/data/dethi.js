@@ -414,11 +414,74 @@
     ])
   ];
 
+  // ================= ĐỀ 6 =================
+  // Đề 6: 8 câu TN (0,5 đ/câu) + 5 bài tự luận (6 đ). Điểm TN khác đề 1–5 nên dùng TN5.
+  function TN5(no, prompt, choices, ans, steps, verify, fig) {
+    return { id: 'tn' + no, part: 'tn', title: 'Câu ' + no, prompt: prompt, figure: fig || '',
+      subs: [S('', 'choice', ans, 0.5, steps, verify, { choices: choices })] };
+  }
+  var D6B4 = '<svg viewBox="0 0 400 240" width="400" role="img" aria-label="Khu đất hình chữ nhật ABCD dài 10 m, rộng 6 m; lối đi là hình bình hành AECF với AE = 2 m và CF = 2 m">' +
+    '<g ' + G + '><rect x="50" y="30" width="300" height="180"/><polygon points="50,30 110,30 350,210 290,210"/></g>' +
+    '<g ' + T + ' text-anchor="middle"><text x="80" y="22">2 m</text><text x="320" y="228">2 m</text></g>' +
+    '<g ' + T + ' text-anchor="end"><text x="42" y="26">A</text><text x="42" y="222">D</text></g>' +
+    '<g ' + T + '><text x="108" y="22">E</text><text x="348" y="22">B</text><text x="286" y="228">F</text><text x="354" y="222">C</text></g></svg>';
+
+  var de6 = [
+    TN5(1, 'Kết quả của phép tính $276+62-38$ bằng:', ['$338$', '$262$', '$238$', '$300$'], 4,
+      ['Thực hiện từ trái qua phải: $276+62=338$.', '$338-38=300$.'], '[338,262,238,300].indexOf(276+62-38)+1'),
+    TN5(2, 'Chữ số 8 trong số $968572$ có giá trị bằng', ['8 đơn vị', '8000 đơn vị', '8572 đơn vị', '968 đơn vị'], 2,
+      ['Trong số $968572$, chữ số 8 đứng ở hàng nghìn.', 'Nên có giá trị bằng $8000$ đơn vị.'], null),
+    TN5(3, 'Số đối của số $2021$ là:', ['$2021$', '$-2021$', '$0$', '$-(-2021)$'], 2,
+      ['Số đối của $a$ là $-a$, nên số đối của $2021$ là $-2021$.', 'Lưu ý: bảng đáp án gốc ghi D, nhưng $-(-2021)=2021$ không phải số đối; lời giải gốc cũng chọn B.'],
+      '[2021,-2021,0,-(-2021)].indexOf(-2021)+1'),
+    TN5(4, 'Tập hợp $M=\\{x\\in\\mathbb{Z}\\mid -3\\le x<2\\}$ được viết dưới dạng liệt kê các phần tử là:',
+      ['$M=\\{-3;-2;-1;1\\}$', '$M=\\{-2;-1;0;1\\}$', '$M=\\{-3;-2;-1;0;1\\}$', '$M=\\{-3;-2;-1;0;1;2\\}$'], 3,
+      ['Các số nguyên từ $-3$ (lấy cả $-3$) đến $2$ (không lấy $2$).', '$M=\\{-3;-2;-1;0;1\\}$.'], null),
+    TN5(5, 'Nhiệt độ lúc 5 giờ sáng ở thủ đô Luân Đôn (nước Anh) là $-3^\\circ C$. Đến 12 giờ cùng ngày nhiệt độ tăng thêm $7^\\circ C$. Nhiệt độ lúc 12 giờ trưa cùng ngày ở thủ đô Luân Đôn là:',
+      ['$4^\\circ C$', '$10^\\circ C$', '$-4^\\circ C$', '$-10^\\circ C$'], 1,
+      ['Nhiệt độ lúc 12 giờ: $-3+7=4\\ (^\\circ C)$.'], '[4,10,-4,-10].indexOf(-3+7)+1'),
+    TN5(6, 'Cho hình bình hành $ABCD$ có độ dài cạnh $AB=12\\ cm$, cạnh $BC=9\\ cm$. Chu vi hình bình hành $ABCD$ là:',
+      ['$21\\ cm$', '$42\\ cm^2$', '$42\\ cm$', '$30\\ cm$'], 3,
+      ['Chu vi $=(AB+BC)\\cdot2=(12+9)\\cdot2=42\\ (cm)$.'], '[21,"42cm2",42,30].indexOf((12+9)*2)+1'),
+    TN5(7, 'Hình nào sau đây có đúng hai trục đối xứng?', ['Hình vuông', 'Hình bình hành', 'Hình thang cân', 'Hình thoi'], 4,
+      ['Hình vuông có 4 trục; hình bình hành không có trục; hình thang cân có 1 trục.', 'Hình thoi có đúng 2 trục đối xứng là hai đường chéo.'], null),
+    TN5(8, 'Hình thang cân $ABCD$ có đáy $AB=6\\ cm$, đáy $CD$ dài hơn đáy $AB$ là $5\\ cm$, chiều cao $AH=4\\ cm$. Diện tích hình thang cân $ABCD$ là:',
+      ['$34\\ cm^2$', '$68\\ cm^2$', '$22\\ cm^2$', '$44\\ cm^2$'], 1,
+      ['Đáy $CD=6+5=11\\ (cm)$.', '$S=\\dfrac{(6+11)\\cdot4}{2}=34\\ (cm^2)$.'], '[34,68,22,44].indexOf((6+11)*4/2)+1'),
+
+    TL(1, '(1,5 điểm)', 'Thực hiện phép tính:', [
+      S('a)', 'number', 53, 0.5, ['Nhân chia trước, cộng trừ sau: $125:25=5$; $12\\cdot4=48$.', '$5+48=53$.'], '125/25+12*4', { q: '$125:25+12\\cdot4$' }),
+      S('b)', 'number', 0, 0.5, ['$62-75=-13$ nên $25-(-13)=25+13=38$.', '$38+(-38)=0$.'], '25-(62-75)+(-38)', { q: '$25-(62-75)+(-38)$' }),
+      S('c)', 'number', 2700, 0.5, ['$4^3=64$; $5^2=25$; $2^4=16$. Trong ngoặc: $64-54=10$.', '$10\\cdot10:25+16=100:25+16=4+16=20$.', '$2680+20=2700$.'], '2680+(10*(4**3-54)/5**2+2**4)', { q: '$2680+[10\\cdot(4^3-54):5^2+2^4]$' })
+    ]),
+    TL(2, '(1,0 điểm)', 'Tìm số nguyên $x$, biết:', [
+      S('a)', 'number', 5, 0.5, ['$15x=100-25=75$.', '$x=75:15=5$.'], '(100-25)/15', { q: '$15x+25=100$' }),
+      S('b)', 'number', 2, 0.5, ['$12:2=6$ và $-(-32)=+32$ nên $42-(5x+32)+6=6$.', '$42-(5x+32)=0$, suy ra $5x+32=42$.', '$5x=10$, vậy $x=2$.'],
+        '(()=>{for(let x=-50;x<=50;x++)if(42-(5*x-(-32))+12/2===6)return x})()', { q: '$42-[5x-(-32)]+12:2=6$' })
+    ]),
+    TL(3, '(1,0 điểm)', 'Một nhân viên ở cửa hàng bán đồ ăn nhanh khi xếp số bánh ngọt vào các túi thì thấy rằng nếu xếp mỗi túi 10 chiếc, 12 chiếc hoặc 15 chiếc đều vừa đủ. Tính số bánh ngọt của cửa hàng biết rằng số bánh ngọt trong khoảng 100 đến 150 chiếc.', [
+      S('', 'number', 120, 1, ['Gọi số bánh là $x$ ($100\\le x\\le150$). Khi đó $x\\in BC(10;12;15)$.', '$10=2\\cdot5$; $12=2^2\\cdot3$; $15=3\\cdot5$ nên $BCNN(10;12;15)=2^2\\cdot3\\cdot5=60$.', '$BC(10;12;15)=B(60)=\\{0;60;120;180;\\dots\\}$.', 'Vì $100\\le x\\le150$ nên $x=120$.'],
+        '(()=>{for(let x=100;x<=150;x++)if(x%10==0&&x%12==0&&x%15==0)return x})()', { q: 'Số bánh ngọt của cửa hàng' })
+    ]),
+    TL(4, '(2,0 điểm)', 'Bác Nam có một khu đất hình chữ nhật $ABCD$ chiều dài là $10\\ m$, chiều rộng bằng $6\\ m$. Bác Nam làm một lối đi bằng bê tông hình bình hành $AECF$ và kích thước như hình vẽ, phần đất còn lại dùng để trồng hoa.', [
+      S('a)', 'number', 32, 0.25, ['Chu vi: $(10+6)\\cdot2=32\\ (m)$.'], '(10+6)*2', { q: 'Tính chu vi của khu đất hình chữ nhật (đơn vị m)' }),
+      S('a)', 'number', 60, 0.25, ['Diện tích: $10\\cdot6=60\\ (m^2)$.'], '10*6', { q: 'Tính diện tích của khu đất hình chữ nhật (đơn vị m²)' }),
+      S('b)', 'number', 12, 0.5, ['Lối đi là hình bình hành $AECF$ có cạnh $AE=2\\ m$, chiều cao tương ứng $BC=6\\ m$.', 'Diện tích: $6\\cdot2=12\\ (m^2)$.'], '6*2', { q: 'Tính diện tích của lối đi bằng bê tông (đơn vị m²)' }),
+      S('c)', 'number', 1020000, 1, ['Diện tích đất trồng hoa: $60-12=48\\ (m^2)$.', 'Tiền trồng hoa: $48\\cdot15\\,000=720\\,000$ (đồng).', 'Tiền đổ bê tông: $12\\cdot25\\,000=300\\,000$ (đồng).', 'Tổng: $720\\,000+300\\,000=1\\,020\\,000$ (đồng). (Nhập số liền, không dấu chấm.)'],
+        '(60-12)*15000+12*25000', { q: 'Tính tổng số tiền công để đổ bê tông và trồng hoa (đơn vị đồng)' })
+    ], D6B4),
+    TL(5, '(0,5 điểm)', 'Chứng minh rằng hiệu $\\overline{abc}-\\overline{cba}$ chia hết cho $11$ (với $a>c$).', [
+      S('', 'self', 'self', 0.5, ['$\\overline{abc}=100a+10b+c$ và $\\overline{cba}=100c+10b+a$.', '$\\overline{abc}-\\overline{cba}=99a-99c=99\\cdot(a-c)$.', 'Vì $99=11\\cdot9$ nên $99\\cdot(a-c)\\vdots11$. Vậy hiệu chia hết cho $11$.'],
+        '(()=>{for(let a=1;a<=9;a++)for(let c=0;c<a;c++)for(let b=0;b<=9;b++)if(((100*a+10*b+c)-(100*c+10*b+a))%11!==0)return false;return true})()')
+    ])
+  ];
+
   window.EXAMS = [
     { id: 1, title: 'Đề thi học kì I — Đề số 1', minutes: 90, items: de1 },
     { id: 2, title: 'Đề thi học kì I — Đề số 2', minutes: 90, items: de2 },
     { id: 3, title: 'Đề thi học kì I — Đề số 3', minutes: 90, items: de3 },
     { id: 4, title: 'Đề thi học kì I — Đề số 4', minutes: 90, items: de4 },
-    { id: 5, title: 'Đề thi học kì I — Đề số 5', minutes: 90, items: de5 }
+    { id: 5, title: 'Đề thi học kì I — Đề số 5', minutes: 90, items: de5 },
+    { id: 6, title: 'Đề thi học kì I — Đề số 6', minutes: 90, items: de6 }
   ];
 })();

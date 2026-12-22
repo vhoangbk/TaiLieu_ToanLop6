@@ -65,7 +65,7 @@
     var part = '';
     e.items.forEach(function (it) {
       if (it.part !== part) { part = it.part; h += '<h2>' + (part === 'tn' ? 'Phần I. Trắc nghiệm (4 điểm)' : 'Phần II. Tự luận (6 điểm)') + '</h2>'; }
-      h += '<div class="card"><b>' + it.title + '</b>' + (it.part === 'tn' ? '<span class="badge">0,4 đ</span>' : '') +
+      h += '<div class="card"><b>' + it.title + '</b>' + (it.part === 'tn' ? '<span class="badge">' + fmt(it.subs[0].points) + ' đ</span>' : '') +
         (it.prompt ? '<div class="q-prompt">' + it.prompt + '</div>' : '') + (it.figure ? '<div class="fig">' + it.figure + '</div>' : '');
       it.subs.forEach(function (s, si) {
         var k = ES.keyOf(it, si);
