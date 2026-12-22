@@ -1,25 +1,10 @@
 (function () {
   var app = document.getElementById('app');
-  var KEY = 'toan6.exams.v1';
   var ES = window.ExamScore, fmt = ES.fmt;
   var cur = null; // {exam, picked:{}, endAt, timer}
 
   function storage() { try { return window.localStorage; } catch (e) { return null; } }
-  function loadAll() { try { var o = JSON.parse(storage().getItem(KEY)); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
-  function saveScore(id, score) {
-    try {
-      var all = loadAll(), r = all[id] || { best: 0, last: 0, count: 0 };
-      r.last = score; r.best = Math.max(r.best, score); r.count++;
-      storage().setItem(KEY, JSON.stringify(all));
-    } catch (e) {}
-  }
-  function updateScore(id, score) { // chỉnh điểm sau khi em tự đối chiếu (không tăng số lần thi)
-    try {
-      var all = loadAll(), r = all[id]; if (!r) return;
-      r.last = score; r.best = Math.max(r.best, score);
-      storage().setItem(KEY, JSON.stringify(all));
-    } catch (e) {}
-  }
+  var H = window.createHistory(storage());
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function exam(id) { return window.EXAMS.filter(function (e) { return e.id === id; })[0]; }
   function stopTimer() { if (cur && cur.timer) { clearInterval(cur.timer); cur.timer = null; } }
@@ -36,12 +21,11 @@
 
   function list() {
     stopTimer(); cur = null;
-    var all = loadAll();
     var h = '<a class="crumb" href="#/">← Trang chủ</a><h1>Đề kiểm tra học kì</h1><div class="list">';
     window.EXAMS.forEach(function (e) {
-      var r = all[e.id];
+      var r = H.summary(e.id);
       h += '<a class="item" href="#/de/' + e.id + '">📝 ' + e.title + '<small>' + e.minutes + ' phút · ' + fmt(ES.maxScore(e)) + ' điểm · ' +
-        (r ? 'điểm cao nhất ' + fmt(r.best) + ' · đã thi ' + r.count + ' lần' : 'chưa làm') + '</small></a>';
+        (r ? 'điểm cao nhất ' + fmt(r.best) + (r.last !== null ? ' · gần nhất ' + fmt(r.last) : '') + ' · đã thi ' + r.count + ' lần' : 'chưa làm') + '</small></a>';
     });
     render(h + '</div>');
   }
@@ -55,12 +39,13 @@
       '<p><b>Cấu trúc:</b> ' + tn + ' câu trắc nghiệm (4 điểm) và ' + tl + ' bài tự luận (6 điểm).</p>' +
       '<ul><li>Trắc nghiệm: chọn một đáp án.</li><li>Tự luận: nhập <b>đáp án cuối</b> của từng ý (số liền nhau, không dấu chấm phân cách). Em nên làm nháp ra giấy.</li>' +
       '<li>Câu chứng minh: sau khi nộp, xem lời giải rồi tự đánh dấu đã hiểu hay chưa.</li></ul></div>' +
-      '<div class="row"><button id="start">Bắt đầu làm bài</button></div>');
+      '<div class="row"><button id="start">Bắt đầu làm bài</button>' +
+      (H.runs(id).length ? '<a class="item" href="#/de/' + id + '/lich-su">Lịch sử làm bài (' + H.runs(id).length + ')</a>' : '') + '</div>');
     document.getElementById('start').onclick = function () { start(e); };
   }
 
   function start(e) {
-    cur = { exam: e, picked: {}, endAt: Date.now() + e.minutes * 60000, timer: null };
+    cur = { exam: e, picked: {}, startAt: Date.now(), endAt: Date.now() + e.minutes * 60000, timer: null };
     var h = '<div class="exambar"><span>⏱ <b id="clock"></b></span><button id="submit">Nộp bài</button></div><h1>' + e.title + '</h1>';
     var part = '';
     e.items.forEach(function (it) {
@@ -125,7 +110,7 @@
     if (!auto && blank && !window.confirm('Còn ' + blank + ' ý chưa trả lời. Em vẫn muốn nộp bài?')) return;
     stopTimer(); cur.done = true;
     cur.answers = answers; cur.marks = {};
-    cur.saved = false;
+    cur.auto = !!auto; cur.sec = Math.min(e.minutes * 60, Math.round((Date.now() - cur.startAt) / 1000));
     result(auto);
   }
 
@@ -137,7 +122,8 @@
 
   function result(auto) {
     var e = cur.exam;
-    var h = '<a class="crumb" href="#/de">← Các đề</a><h1>Kết quả: ' + e.title + '</h1>' + (auto ? '<div class="res warn">Hết giờ, bài đã được nộp tự động.</div>' : '') +
+    var h = (cur.readonly ? '<a class="crumb" href="#/de/' + e.id + '/lich-su">← Lịch sử</a>' : '<a class="crumb" href="#/de">← Các đề</a>') +
+      '<h1>Kết quả: ' + e.title + '</h1>' + (cur.readonly ? '<p class="mute">' + runInfo(cur.run) + '</p>' : '') + (auto ? '<div class="res warn">Hết giờ, bài đã được nộp tự động.</div>' : '') +
       '<div class="card scorebox" id="scorebox"></div>';
     e.items.forEach(function (it) {
       h += '<div class="card" id="r-' + it.id + '"><b>' + it.title + '</b><span class="badge" data-score="' + it.id + '"></span>' +
@@ -147,7 +133,7 @@
         h += '<div class="sub" data-sub="' + k + '">' + (s.q ? '<div class="q-prompt">' + (s.label ? '<b>' + s.label + '</b> ' : '') + s.q + '</div>' : (s.label ? '<b>' + s.label + '</b>' : '')) +
           '<div class="res" data-res="' + k + '"></div>';
         if (s.type === 'self') {
-          h += '<div class="row"><button class="sec" data-mark="' + k + '" data-v="1">Em đã hiểu / làm đúng</button><button class="sec" data-mark="' + k + '" data-v="0">Em chưa hiểu</button></div>';
+          if (!cur.readonly) h += '<div class="row"><button class="sec" data-mark="' + k + '" data-v="1">Em đã hiểu / làm đúng</button><button class="sec" data-mark="' + k + '" data-v="0">Em chưa hiểu</button></div>';
         } else {
           h += '<p>Bài làm của em: ' + ansText(s, raw) + '</p><p>Đáp án: <b>' + ansText(s, s.answer) + '</b></p>';
         }
@@ -165,7 +151,11 @@
 
   function paint() {
     var e = cur.exam, r = ES.scoreExam(e, cur.answers, cur.marks), max = ES.maxScore(e);
-    if (!cur.saved) { saveScore(e.id, r.total); cur.saved = true; } else updateScore(e.id, r.total);
+    if (!cur.readonly) {
+      var rec = { total: r.total, tn: r.tn, tl: r.tl, marks: cur.marks };
+      if (cur.runIdx === undefined) cur.runIdx = H.add(e.id, { at: Date.now(), sec: cur.sec, auto: cur.auto, answers: cur.answers, total: r.total, tn: r.tn, tl: r.tl, marks: cur.marks });
+      else H.update(e.id, cur.runIdx, rec);
+    }
     document.getElementById('scorebox').innerHTML = '<div class="bigscore">' + fmt(r.total) + ' / ' + fmt(max) + '</div>' +
       '<p>Trắc nghiệm: <b>' + fmt(r.tn) + '/4</b> · Tự luận: <b>' + fmt(r.tl) + '/6</b></p>' +
       '<div class="bar"><i style="width:' + Math.round(100 * r.total / max) + '%"></i></div>';
@@ -180,9 +170,46 @@
     });
   }
 
+  function runInfo(r) {
+    var d = new Date(r.at), p = function (n) { return ('0' + n).slice(-2); };
+    return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) +
+      ' · làm ' + Math.floor(r.sec / 60) + ' phút ' + p(r.sec % 60) + ' giây' + (r.auto ? ' · hết giờ' : '');
+  }
+
+  function history(id) {
+    var e = exam(id); if (!e) return list();
+    stopTimer(); cur = null;
+    var runs = H.runs(id), max = ES.maxScore(e), n = (H.summary(id) || { count: 0 }).count;
+    var h = '<a class="crumb" href="#/de/' + id + '">← ' + esc(e.title) + '</a><h1>Lịch sử làm bài</h1>';
+    if (!runs.length) h += '<div class="card"><p>Chưa có lần thi nào được lưu.</p></div>';
+    else {
+      h += '<p class="mute">Hiển thị ' + runs.length + ' lần gần nhất (tổng ' + n + ' lần).</p><div class="list">';
+      for (var i = runs.length - 1; i >= 0; i--) {
+        var r = runs[i];
+        h += '<a class="item" href="#/de/' + id + '/lich-su/' + i + '">' + fmt(r.total) + ' / ' + fmt(max) + ' điểm<small>' + runInfo(r) +
+          ' · TN ' + fmt(r.tn) + '/4 · TL ' + fmt(r.tl) + '/6</small></a>';
+      }
+      h += '</div><div class="row"><button id="clearhist" class="sec">Xóa lịch sử đề này</button></div>';
+    }
+    render(h);
+    var b = document.getElementById('clearhist');
+    if (b) b.onclick = function () {
+      if (window.confirm('Xóa toàn bộ lịch sử làm bài của đề này? Không thể khôi phục.')) { H.clear(id); history(id); }
+    };
+  }
+
+  function review(id, idx) {
+    var e = exam(id), r = e && H.runs(id)[idx]; if (!r) return history(id);
+    stopTimer();
+    cur = { exam: e, answers: r.answers || {}, marks: r.marks || {}, readonly: true, run: r };
+    result(false);
+  }
+
   function route(h) {
     var m;
-    if ((m = /^\/de\/(\d+)$/.exec(h))) intro(+m[1]); else list();
+    if ((m = /^\/de\/(\d+)\/lich-su\/(\d+)$/.exec(h))) review(+m[1], +m[2]);
+    else if ((m = /^\/de\/(\d+)\/lich-su$/.exec(h))) history(+m[1]);
+    else if ((m = /^\/de\/(\d+)$/.exec(h))) intro(+m[1]); else list();
   }
   // Rời trang thi giữa chừng thì dừng đồng hồ
   window.addEventListener('hashchange', function () { if (!/^#\/de\/\d+$/.test(location.hash)) stopTimer(); });
