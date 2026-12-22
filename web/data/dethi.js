@@ -614,6 +614,79 @@
     ])
   ];
 
+  // ================= ĐỀ 9 — THCS Quang Trung (2021–2022) =================
+  // 10 câu TN (0,5 đ/câu = 5 đ) + 4 bài tự luận (5 đ). Nguồn: 05_DeThi/De-thi-HK1-Toan-6-THCS-Quang-Trung.pdf
+  var D9C5 = '<svg viewBox="0 0 250 110" width="250" role="img" aria-label="Hình thang cân lớn được chia bởi hai đoạn thẳng đứng và một đoạn xiên thành các tam giác, hình chữ nhật, hình bình hành và hình thang cân">' +
+    '<g ' + G + ' stroke-linejoin="round"><polygon points="15,95 68,10 175,10 228,95"/><line x1="68" y1="10" x2="68" y2="95"/>' +
+    '<line x1="175" y1="10" x2="175" y2="95"/><line x1="68" y1="10" x2="120" y2="95"/></g></svg>';
+  var D9B3 = (function () {
+    var rows = [['Phương', 2], ['Thúy', 1], ['Hằng', 4], ['Ngọc', 3], ['Lan', 5]], s = '', i, j;
+    s += '<svg viewBox="0 0 400 250" width="400" role="img" aria-label="Biểu đồ tranh số hoa điểm 10: Phương 2 bông, Thúy 1 bông, Hằng 4 bông, Ngọc 3 bông, Lan 5 bông; mỗi bông bằng 2 hoa điểm 10">' +
+      '<g ' + G + ' stroke-width="1.5"><rect x="10" y="10" width="380" height="195"/><line x1="110" y1="10" x2="110" y2="205"/><line x1="10" y1="40" x2="390" y2="40"/>';
+    for (i = 1; i < 6; i++) s += '<line x1="10" y1="' + (40 + i * 33) + '" x2="390" y2="' + (40 + i * 33) + '"/>';
+    s += '</g><g ' + T + ' font-weight="bold" text-anchor="middle"><text x="60" y="31">Tên HS</text><text x="250" y="31">Số hoa điểm 10</text></g>';
+    for (i = 0; i < 5; i++) {
+      s += '<g ' + T + ' text-anchor="middle"><text x="60" y="' + (62 + i * 33) + '">' + rows[i][0] + '</text></g>';
+      for (j = 0; j < rows[i][1]; j++) s += '<g ' + G + ' stroke-width="1.5"><circle cx="' + (130 + j * 30) + '" cy="' + (57 + i * 33) + '" r="11"/><circle cx="' + (130 + j * 30) + '" cy="' + (57 + i * 33) + '" r="3" fill="currentColor"/></g>';
+    }
+    s += '<g ' + G + ' stroke-width="1.5"><circle cx="150" cy="227" r="11"/><circle cx="150" cy="227" r="3" fill="currentColor"/></g>' +
+      '<g ' + T + '><text x="168" y="232">= 2 hoa điểm 10</text></g></svg>';
+    return s;
+  })();
+  var D9B4 = '<svg viewBox="0 0 300 170" width="300" role="img" aria-label="Khu vườn hình chữ nhật dài 11 m, rộng 6 m; ở giữa có hồ cá hình vuông cạnh 2 m, phần còn lại gạch chéo">' +
+    '<defs><pattern id="qthatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="currentColor" stroke-width="1"/></pattern></defs>' +
+    '<rect x="40" y="25" width="220" height="120" fill="url(#qthatch)" stroke="currentColor" stroke-width="2"/>' +
+    '<rect x="130" y="65" width="40" height="40" fill="#fff" stroke="currentColor" stroke-width="2"/>' +
+    '<g ' + T + ' text-anchor="middle"><text x="150" y="18">11 m</text><text x="150" y="162" font-size="12">hồ cá 2 m × 2 m</text></g>' +
+    '<g ' + T + ' text-anchor="end"><text x="34" y="90">6 m</text></g></svg>';
+
+  var de9 = [
+    TN5(1, 'Giá trị của lũy thừa $2^3$ là:', ['$8$', '$6$', '$5$', '$-8$'], 1,
+      ['$2^3=2\\cdot2\\cdot2=8$.'], '[8,6,5,-8].indexOf(2**3)+1'),
+    TN5(2, 'Để số $\\overline{25x}$ chia hết cho $5$ thì $x$ có thể nhận giá trị nào?', ['$0$', '$0$ hoặc $5$', '$2$ hoặc $4$', '$6$ hoặc $8$'], 2,
+      ['Một số chia hết cho $5$ khi chữ số tận cùng là $0$ hoặc $5$.', 'Vậy $x=0$ hoặc $x=5$.'], null),
+    TN5(3, 'Phân tích số $150$ thành tích các thừa số nguyên tố ta được:', ['$150=2\\cdot3\\cdot5^2$', '$150=2^2\\cdot3\\cdot5^2$', '$150=2\\cdot3\\cdot5$', '$150=2\\cdot3^2\\cdot5$'], 1,
+      ['$150=2\\cdot75=2\\cdot3\\cdot25=2\\cdot3\\cdot5^2$.'],
+      '[2*3*5**2,2**2*3*5**2,2*3*5,2*3**2*5].indexOf(150)+1'),
+    TN5(4, 'Số đối của số $-8$ là:', ['$5$', '$8$', '$18$', '$-18$'], 2,
+      ['Số đối của $a$ là $-a$, nên số đối của $-8$ là $8$.'], null),
+    TN5(5, 'Hình vẽ bên có các hình:', ['hình chữ nhật, hình tam giác', 'hình tam giác, hình chữ nhật, hình bình hành, hình thang cân', 'hình tam giác, hình chữ nhật, hình bình hành', 'hình chữ nhật, hình bình hành, hình thang cân'], 2,
+      ['Trong hình có các tam giác, hình chữ nhật, hình bình hành, và cả hình lớn bên ngoài là hình thang cân.', 'Chỉ phương án B nêu đủ cả bốn loại hình.'], null, D9C5),
+    TN5(6, 'Cho tập hợp $A=\\{x\\in\\mathbb{Z}\\mid -2\\le x<3\\}$. Hãy viết tập hợp $A$ theo cách liệt kê:',
+      ['$A=\\{-1;0;1;2\\}$', '$A=\\{-2;-1;0;1;2;3\\}$', '$A=\\{-1;0;1;2;3\\}$', '$A=\\{-2;-1;0;1;2\\}$'], 4,
+      ['Các số nguyên từ $-2$ (lấy cả $-2$) đến $3$ (không lấy $3$).', '$A=\\{-2;-1;0;1;2\\}$.'], null),
+    TN5(7, 'Số nào sau đây không phải là số nguyên tố?', ['$5$', '$17$', '$24$', '$31$'], 3,
+      ['$24$ chia hết cho $2$, $3$, $4$, $6$,… nên là hợp số.', '$5$, $17$, $31$ đều là số nguyên tố.'],
+      '(()=>{const p=n=>n>1&&[...Array(n).keys()].every(d=>d<2||n%d);return [5,17,24,31].findIndex(n=>!p(n))+1})()'),
+    TN5(8, 'Biểu thức $a-(b+c+d)$ bằng:', ['$a-b+c+d$', '$a-b-c-d$', '$a-b+c-d$', '$a-b-c+d$'], 2,
+      ['Bỏ ngoặc có dấu “$-$” đằng trước thì đổi dấu tất cả các số hạng trong ngoặc.', '$a-(b+c+d)=a-b-c-d$.'], null),
+    TN5(9, 'Số nào sau đây là ước của $10$?', ['$3$', '$4$', '$5$', '$9$'], 3,
+      ['$10=2\\cdot5$ nên các ước của $10$ là $1;2;5;10$.', 'Trong bốn số, chỉ $5$ là ước của $10$.'], '[3,4,5,9].indexOf([3,4,5,9].filter(d=>10%d===0)[0])+1'),
+    TN5(10, 'Một khung ảnh hình chữ nhật có kích thước là $7\\ dm$ và $5\\ dm$. Hãy tính chu vi của khung ảnh?', ['$12\\ dm$', '$24\\ dm$', '$35\\ dm$', '$40\\ dm$'], 2,
+      ['Chu vi: $(7+5)\\cdot2=24\\ (dm)$.'], '[12,24,35,40].indexOf((7+5)*2)+1'),
+
+    TL(1, '(2 điểm)', 'Thực hiện các phép tính:', [
+      S('a)', 'number', 200, 0.75, ['Chia trước: $81:3=27$.', '$227-27=200$.'], '227-81/3', { q: '$227-81:3$' }),
+      S('b)', 'number', 276, 0.75, ['$3^2\\cdot2=9\\cdot2=18$ nên $62-18=44$.', '$(-40)+44=4$.', '$280-4=276$.'], '280-((-40)+(62-3**2*2))', { q: '$280-[(-40)+(62-3^2\\cdot2)]$' }),
+      S('c)', 'number', 79000, 0.5, ['Số tiền bạn Minh phải trả: $5\\cdot5000+6\\cdot9000=25\\,000+54\\,000=79\\,000$ (đồng). (Nhập số liền, không dấu chấm.)'], '5*5000+6*9000',
+        { q: 'Một nhà sách có giá bán lẻ 1 cây bút bi giá 5000 đồng, 1 cuốn tập giá 9000 đồng. Hỏi bạn Minh đến nhà sách mua 5 cây bút bi và 6 cuốn tập thì phải trả bao nhiêu tiền (đơn vị đồng)?' })
+    ]),
+    TL(2, '(1 điểm)', 'Tìm $x$:', [
+      S('a)', 'number', 5, 0.5, ['$12+x=51:3=17$.', '$x=17-12=5$.'], '51/3-12', { q: '$3(12+x)=51$' }),
+      S('b)', 'number', 24, 0.5, ['$x\\vdots8$, $x\\vdots12$ và $x$ nhỏ nhất (khác $0$) nên $x=BCNN(8;12)$.', '$8=2^3$; $12=2^2\\cdot3$ nên $BCNN(8;12)=2^3\\cdot3=24$.'],
+        '(()=>{for(let x=1;;x++)if(x%8==0&&x%12==0)return x})()', { q: '$x\\vdots8$, $x\\vdots12$ và $x$ nhỏ nhất (khác 0)' })
+    ]),
+    TL(3, '(1 điểm)', 'Biểu đồ tranh dưới đây cho biết số hoa điểm 10 của các bạn học sinh nữ tổ 2 lớp 6A.', [
+      S('a)', 'text', 'Lan', 0.25, ['Lan có 5 biểu tượng, nhiều nhất.'], '(()=>{const d={Phương:2,Thúy:1,Hằng:4,Ngọc:3,Lan:5};return Object.keys(d).sort((x,y)=>d[y]-d[x])[0]})()', { q: 'Bạn nào có nhiều hoa điểm 10 nhất? (nhập tên)', hint: 'Tên bạn' }),
+      S('a)', 'text', 'Thúy', 0.25, ['Thúy có 1 biểu tượng, ít nhất.'], '(()=>{const d={Phương:2,Thúy:1,Hằng:4,Ngọc:3,Lan:5};return Object.keys(d).sort((x,y)=>d[x]-d[y])[0]})()', { q: 'Bạn nào có ít hoa điểm 10 nhất? (nhập tên)', hint: 'Tên bạn' }),
+      S('b)', 'number', 4, 0.5, ['Hằng có $4$ biểu tượng, Phương có $2$ biểu tượng; mỗi biểu tượng bằng $2$ hoa điểm 10.', 'Số hoa Hằng nhiều hơn Phương: $(4-2)\\cdot2=4$ (hoa điểm 10).'], '(4-2)*2', { q: 'Bạn Hằng có nhiều hơn bạn Phương bao nhiêu hoa điểm 10?' })
+    ], D9B3),
+    TL(4, '(1 điểm)', 'Ông Tư có một khu vườn hình chữ nhật có kích thước như hình vẽ, ở giữa khu vườn ông xây một cái hồ cá hình vuông cạnh $2\\ m$.', [
+      S('a)', 'number', 4, 0.5, ['Diện tích hồ cá: $2\\cdot2=4\\ (m^2)$.'], '2*2', { q: 'Tính diện tích của hồ cá (đơn vị m²)' }),
+      S('b)', 'number', 62, 0.5, ['Diện tích cả khu vườn: $11\\cdot6=66\\ (m^2)$.', 'Diện tích phần còn lại (phần gạch chéo): $66-4=62\\ (m^2)$.'], '11*6-2*2', { q: 'Tính diện tích phần còn lại của khu vườn (phần gạch chéo) (đơn vị m²)' })
+    ], D9B4)
+  ];
+
   window.EXAMS = [
     { id: 1, title: 'Đề thi học kì I — Đề số 1', minutes: 90, items: de1 },
     { id: 2, title: 'Đề thi học kì I — Đề số 2', minutes: 90, items: de2 },
@@ -622,6 +695,7 @@
     { id: 5, title: 'Đề thi học kì I — Đề số 5', minutes: 90, items: de5 },
     { id: 6, title: 'Đề thi học kì I — Đề số 6', minutes: 90, items: de6 },
     { id: 7, title: 'Đề thi học kì I — Đề số 7', minutes: 90, items: de7 },
-    { id: 8, title: 'Đề thi học kì I — Đề số 8', minutes: 90, items: de8 }
+    { id: 8, title: 'Đề thi học kì I — Đề số 8', minutes: 90, items: de8 },
+    { id: 9, title: 'Đề thi học kì I — THCS Quang Trung (2021–2022)', minutes: 90, items: de9 }
   ];
 })();

@@ -58,3 +58,12 @@ test('đề 8: 2 + 8 điểm, đáp án TN khớp (Câu 8 theo lời giải: D)'
   d8.items.forEach(it => it.subs.forEach((s, si) => { if (s.type === 'self') m[it.id + ':' + si] = true; else a[it.id + ':' + si] = s.answer; }));
   assert.equal(scoreExam(d8, a, m).total, 10);
 });
+test('đề 9 (Quang Trung): 5 + 5 điểm, đáp án TN khớp bảng đáp án A,B,A,B,B,D,C,B,C,B', () => {
+  const { partMax } = require('../web/js/exam-score.js');
+  const d9 = win.EXAMS.find(e => e.id === 9);
+  assert.deepEqual(partMax(d9), { tn: 5, tl: 5 });
+  assert.deepEqual(d9.items.slice(0, 10).map(i => +i.subs[0].answer), [1, 2, 1, 2, 2, 4, 3, 2, 3, 2]);
+  const a = {}, m = {};
+  d9.items.forEach(it => it.subs.forEach((s, si) => { if (s.type === 'self') m[it.id + ':' + si] = true; else a[it.id + ':' + si] = s.answer; }));
+  assert.equal(scoreExam(d9, a, m).total, 10);
+});
