@@ -49,3 +49,12 @@ test('điểm từng phần tính từ dữ liệu đề (đề 1: 4+6, đề 7:
   d7.items.filter(i => i.part === 'tl').forEach(it => it.subs.forEach((s, si) => { if (s.type === 'self') m[it.id + ':' + si] = true; else a[it.id + ':' + si] = s.answer; }));
   assert.equal(scoreExam(d7, a, m).total, 10);
 });
+test('đề 8: 2 + 8 điểm, đáp án TN khớp (Câu 8 theo lời giải: D)', () => {
+  const { partMax } = require('../web/js/exam-score.js');
+  const d8 = win.EXAMS.find(e => e.id === 8);
+  assert.deepEqual(partMax(d8), { tn: 2, tl: 8 });
+  assert.deepEqual(d8.items.slice(0, 8).map(i => +i.subs[0].answer), [3, 4, 2, 2, 1, 3, 1, 4]);
+  const a = {}, m = {};
+  d8.items.forEach(it => it.subs.forEach((s, si) => { if (s.type === 'self') m[it.id + ':' + si] = true; else a[it.id + ':' + si] = s.answer; }));
+  assert.equal(scoreExam(d8, a, m).total, 10);
+});

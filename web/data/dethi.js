@@ -543,6 +543,77 @@
     ])
   ];
 
+  // ================= ĐỀ 8 =================
+  // Đề 8: 8 câu TN (0,25 đ/câu = 2 đ) + 5 bài tự luận (8 đ).
+  function TN2(no, prompt, choices, ans, steps, verify, fig) {
+    return { id: 'tn' + no, part: 'tn', title: 'Câu ' + no, prompt: prompt, figure: fig || '',
+      subs: [S('', 'choice', ans, 0.25, steps, verify, { choices: choices })] };
+  }
+  var D8C6 = '<svg viewBox="0 0 560 130" width="520" role="img" aria-label="Bốn hình: (1) hình thang vuông, (2) hình thang cân, (3) tam giác, (4) hình bình hành">' +
+    '<g ' + G + ' stroke-linejoin="round"><polygon points="20,25 85,25 120,90 20,90"/><polygon points="190,25 250,25 290,90 150,90"/>' +
+    '<polygon points="345,25 440,88 330,90"/><polygon points="475,25 545,25 515,90 445,90"/></g>' +
+    '<g ' + T + ' text-anchor="middle"><text x="70" y="118">(1)</text><text x="220" y="118">(2)</text><text x="385" y="118">(3)</text><text x="495" y="118">(4)</text></g></svg>';
+  var D8C8 = '<svg viewBox="0 0 560 130" width="520" role="img" aria-label="Bốn hình: (1) hình bình hành, (2) hình tròn, (3) hình chữ nhật, (4) hình thang cân">' +
+    '<g ' + G + ' stroke-linejoin="round"><polygon points="45,25 115,25 95,90 25,90"/><circle cx="220" cy="58" r="35"/>' +
+    '<rect x="330" y="25" width="80" height="65"/><polygon points="450,25 520,25 535,90 435,90"/></g>' +
+    '<g ' + T + ' text-anchor="middle"><text x="70" y="118">(1)</text><text x="220" y="118">(2)</text><text x="370" y="118">(3)</text><text x="485" y="118">(4)</text></g></svg>';
+  var D8B4 = '<svg viewBox="0 0 330 135" width="330" role="img" aria-label="Hình thang cân MNPQ: MN = 4 cm, QP = 12 cm, đường cao MH = 3 cm, cạnh bên NP = 5 cm">' +
+    '<g ' + G + ' stroke-linejoin="round"><polygon points="120,40 200,40 280,100 40,100"/><line x1="120" y1="40" x2="120" y2="100" stroke-dasharray="4"/>' +
+    '<path d="M120 90 h10 v10" stroke-width="1.5"/></g>' +
+    '<g ' + T + ' text-anchor="middle"><text x="160" y="32">4 cm</text><text x="160" y="122">QP</text></g>' +
+    '<g ' + T + ' text-anchor="end"><text x="112" y="54">M</text><text x="32" y="106">Q</text><text x="114" y="76">3 cm</text></g>' +
+    '<g ' + T + '><text x="204" y="34">N</text><text x="286" y="106">P</text><text x="124" y="114">H</text><text x="250" y="66">5 cm</text></g></svg>';
+
+  var de8 = [
+    TN2(1, 'Tập hợp $A$ gồm các số tự nhiên không vượt quá $6$ được viết là:',
+      ['$A=\\{1;2;3;4;5\\}$', '$A=\\{x\\mid x$ là số tự nhiên, $x<6\\}$', '$A=\\{x\\mid x$ là số tự nhiên, $x\\le6\\}$', '$A=\\{x\\mid x$ là số tự nhiên, $x\\ge6\\}$'], 3,
+      ['“Không vượt quá 6” nghĩa là nhỏ hơn hoặc bằng $6$.', 'Vậy $A=\\{x\\mid x$ là số tự nhiên, $x\\le6\\}$.'], null),
+    TN2(2, 'Trong các tập hợp sau, tập hợp nào có các số nguyên được sắp xếp theo thứ tự tăng dần?',
+      ['$\\{3;-13;5;1;-2;0\\}$', '$\\{0;1;-2;3;5;-13\\}$', '$\\{-2;-13;5;3;1;0\\}$', '$\\{-13;-2;0;1;3;5\\}$'], 4,
+      ['Ta có $-13<-2<0<1<3<5$.', 'Vậy chọn $\\{-13;-2;0;1;3;5\\}$.'], null),
+    TN2(3, 'BCNN của $2^3\\cdot3\\cdot5$ và $2\\cdot3^2\\cdot5$ là:', ['$480$', '$360$', '$380$', '$540$'], 2,
+      ['Lấy mỗi thừa số nguyên tố chung và riêng với số mũ lớn nhất: $2^3\\cdot3^2\\cdot5=360$.'],
+      '[480,360,380,540].indexOf(2**3*3**2*5)+1'),
+    TN2(4, 'Tổng các số nguyên $x$ thoả mãn $-10\\le x<11$ bằng:', ['$11$', '$0$', '$1$', '$-10$'], 2,
+      ['$x\\in\\{-10;-9;\\dots;9;10\\}$.', 'Các cặp số đối nhau cộng lại bằng $0$ nên tổng bằng $0$.'],
+      '[11,0,1,-10].indexOf((()=>{let s=0;for(let x=-10;x<11;x++)s+=x;return s})())+1'),
+    TN2(5, 'Số tự nhiên $x$ để $(32-x)$ là số liền trước của $21$ là', ['$12$', '$20$', '$22$', '$52$'], 1,
+      ['Số liền trước của $21$ là $20$ nên $32-x=20$.', '$x=32-20=12$.'], '[12,20,22,52].indexOf(32-20)+1'),
+    TN2(6, 'Trong các hình dưới đây, hình nào là hình thang cân?', ['Hình (3)', 'Hình (1)', 'Hình (2)', 'Hình (4)'], 3,
+      ['Hình thang cân có hai góc ở đáy bằng nhau và hai cạnh bên bằng nhau.', 'Đó là hình (2).'], null, D8C6),
+    TN2(7, 'Hình thoi có độ dài hai đường chéo lần lượt là $6\\ cm$ và $8\\ cm$ thì diện tích của nó là', ['$24\\ cm^2$', '$7\\ cm^2$', '$14\\ cm^2$', '$48\\ cm^2$'], 1,
+      ['$S=\\dfrac12\\cdot6\\cdot8=24\\ (cm^2)$.'], '[24,7,14,48].indexOf(6*8/2)+1'),
+    TN2(8, 'Hình nào dưới đây không có trục đối xứng?', ['Hình (2)', 'Hình (3)', 'Hình (4)', 'Hình (1)'], 4,
+      ['Hình (1) là hình bình hành nên không có trục đối xứng.', 'Hình tròn, hình chữ nhật, hình thang cân đều có trục đối xứng.', 'Lưu ý: bảng đáp án gốc ghi A (Hình (2)) nhưng lời giải gốc chỉ ra hình (1), tức phương án D.'], null, D8C8),
+
+    TL(1, '(2 điểm)', 'Thực hiện các phép tính:', [
+      S('a)', 'number', 54, 0.5, ['$(-17)+54+17=[(-17)+17]+54=0+54=54$.'], '(-17)+54+17', { q: '$(-17)+54+17$' }),
+      S('b)', 'number', 20, 0.75, ['$5^{10}:5^8=5^2=25$ và $60:12=5$.', '$25+5+(-10)=20$.'], '5**10/5**8+60/12+(-10)', { q: '$5^{10}:5^8+60:12+(-10)$' }),
+      S('c)', 'number', 4, 0.75, ['$(9-3)^2=6^2=36$; $76-36=40$.', '$240-40=200$; $200:50=4$.'], '(240-(76-(9-3)**2))/50', { q: '$\\{240-[76-(9-3)^2]\\}:50$' })
+    ]),
+    TL(2, '(1,5 điểm)', 'Tìm $x$, biết:', [
+      S('a)', 'number', 2, 0.75, ['Chuyển vế: $x=-15+17=2$.'], '-15+17', { q: '$x-17=-15$' }),
+      S('b)', 'number', 1, 0.75, ['$(x+3)\\cdot20=75+5=80$.', '$x+3=80:20=4$.', '$x=4-3=1$.'],
+        '(()=>{for(let x=-50;x<=50;x++)if((x+3)*20-5===75)return x})()', { q: '$(x+3)\\cdot20-5=75$' })
+    ]),
+    TL(3, '(1,5 điểm)', 'Hai lớp 6A và 6B tham gia phong trào trồng cây của toàn trường. Lớp 6A trồng được $132$ cây, lớp 6B trồng được $135$ cây. Biết rằng, mỗi bạn trong cả hai lớp đều trồng được một số cây như nhau và trồng được nhiều hơn $2$ cây.', [
+      S('a)', 'number', 3, 0.5, ['Số cây mỗi bạn trồng là ước chung lớn hơn $2$ của $132$ và $135$.', '$132=2^2\\cdot3\\cdot11$; $135=3^3\\cdot5$ nên ƯCLN$(132;135)=3$ và ƯC$=\\{1;3\\}$.', 'Vì số cây lớn hơn $2$ nên mỗi bạn trồng $3$ cây.'],
+        '(()=>{for(let x=3;x<=135;x++)if(132%x==0&&135%x==0)return x})()', { q: 'Hỏi mỗi bạn của hai lớp trồng được bao nhiêu cây?' }),
+      S('b)', 'number', 44, 0.5, ['Số học sinh lớp 6A: $132:3=44$ (học sinh).'], '132/3', { q: 'Tính số học sinh của lớp 6A' }),
+      S('b)', 'number', 45, 0.5, ['Số học sinh lớp 6B: $135:3=45$ (học sinh).'], '135/3', { q: 'Tính số học sinh của lớp 6B' })
+    ]),
+    TL(4, '(2,5 điểm)', 'Cho hình thang cân $MNPQ$ có độ dài đáy $MN=4\\ cm$, độ dài đáy $QP$ gấp $3$ lần độ dài đáy $MN$. Độ dài chiều cao $MH=3\\ cm$, cạnh bên $NP=5\\ cm$.', [
+      S('a)', 'number', 12, 0.5, ['$QP=3\\cdot MN=3\\cdot4=12\\ (cm)$.'], '3*4', { q: 'Tính độ dài đáy $QP$ (đơn vị cm)' }),
+      S('b)', 'number', 24, 1, ['$S=\\dfrac{(MN+QP)\\cdot MH}{2}=\\dfrac{(4+12)\\cdot3}{2}=24\\ (cm^2)$.'], '(4+12)*3/2', { q: 'Tính diện tích hình thang $MNPQ$ (đơn vị cm²)' }),
+      S('c)', 'number', 26, 1, ['$MNPQ$ là hình thang cân nên hai cạnh bên bằng nhau: $MQ=NP=5\\ cm$.', 'Chu vi: $5+4+12+5=26\\ (cm)$.'], '5+4+12+5', { q: 'Tính chu vi hình thang $MNPQ$ (đơn vị cm)' })
+    ], D8B4),
+    TL(5, '(0,5 điểm)', 'Chứng minh rằng: $\\forall n\\ge1$, ta có $3n^4-14n^3+21n^2-10n\\vdots24$.', [
+      S('', 'self', 'self', 0.5, ['Cách 1 (quy nạp, như lời giải gốc): $n=1$ cho $3-14+21-10=0\\vdots24$. Giả sử đúng với $n=k$; với $n=k+1$ biểu thức bằng $(3k^4-14k^3+21k^2-10k)+12k(k-1)^2$.', 'Số hạng đầu chia hết cho $24$ theo giả thiết; $k(k-1)\\vdots2$ nên $12k(k-1)^2\\vdots24$. Vậy đúng với mọi $n\\ge1$.',
+        'Cách 2 (phân tích): $3n^4-14n^3+21n^2-10n=n(n-1)(n-2)(3n-5)$.', 'Ba số liên tiếp $n(n-1)(n-2)$ chia hết cho $3$. Nếu $n$ chẵn thì $n(n-2)\\vdots8$; nếu $n$ lẻ thì $n-1$ và $3n-5$ đều chẵn và tích chia hết cho $8$. Vì $3$ và $8$ nguyên tố cùng nhau nên biểu thức chia hết cho $24$.'],
+        '(()=>{for(let n=1;n<=2000;n++){if(3*n**4-14*n**3+21*n**2-10*n!==n*(n-1)*(n-2)*(3*n-5))return false;if((n*(n-1)*(n-2)*(3*n-5))%24!==0)return false}return true})()')
+    ])
+  ];
+
   window.EXAMS = [
     { id: 1, title: 'Đề thi học kì I — Đề số 1', minutes: 90, items: de1 },
     { id: 2, title: 'Đề thi học kì I — Đề số 2', minutes: 90, items: de2 },
@@ -550,6 +621,7 @@
     { id: 4, title: 'Đề thi học kì I — Đề số 4', minutes: 90, items: de4 },
     { id: 5, title: 'Đề thi học kì I — Đề số 5', minutes: 90, items: de5 },
     { id: 6, title: 'Đề thi học kì I — Đề số 6', minutes: 90, items: de6 },
-    { id: 7, title: 'Đề thi học kì I — Đề số 7', minutes: 90, items: de7 }
+    { id: 7, title: 'Đề thi học kì I — Đề số 7', minutes: 90, items: de7 },
+    { id: 8, title: 'Đề thi học kì I — Đề số 8', minutes: 90, items: de8 }
   ];
 })();
