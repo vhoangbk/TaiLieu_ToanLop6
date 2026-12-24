@@ -1,4 +1,4 @@
-// Đề thi thử Học kì I — Toán 6. Nguồn: 05_DeThi/*.pdf (loigiaihay.com).
+// Đề thi thử Học kì I — Toán 6. Nguồn: 05_DeThi/*.pdf (loigiaihay.com; đề 10: thuvienhoclieu.com).
 // Mỗi item = một câu/bài; mỗi sub = một ý chấm riêng. type 'self' = câu chứng minh, em tự đối chiếu.
 // verify: biểu thức JS tính lại đáp án (tools/validate.js kiểm tra tự động).
 (function () {
@@ -687,6 +687,64 @@
     ], D9B4)
   ];
 
+  // ================= ĐỀ 10 — THCS Hoàng Hoa Thám, Tân Bình (2021–2022) =================
+  var D10B5 = '<svg viewBox="0 0 330 200" width="330" role="img" aria-label="Mảnh vườn hình chữ nhật dài 30 m, rộng 16 m; ở giữa có ao hình vuông cạnh 9 m">' +
+    '<g ' + G + '><rect x="50" y="28" width="240" height="128"/><rect x="134" y="56" width="72" height="72" fill="#bbb"/></g>' +
+    '<g ' + T + ' text-anchor="middle"><text x="170" y="18">30 m</text></g>' +
+    '<g ' + T + ' text-anchor="end"><text x="42" y="97">16 m</text></g><g ' + T + '><text x="213" y="97">9 m</text></g></svg>';
+  var D10B6 = (function () {
+    var rows = [['Hai', 6], ['Ba', 3.5], ['Tư', 5], ['Năm', 4.5], ['Sáu', 4], ['Bảy', 8]], s, i, j, y;
+    function apple(x, cy, half) {
+      var body = half ? '<path d="M' + x + ' ' + (cy - 8) + ' a9 9 0 0 0 0 18 z" fill="#d33"/>' : '<circle cx="' + x + '" cy="' + (cy + 1) + '" r="9" fill="#d33"/>';
+      return body + '<path d="M' + x + ' ' + (cy - 8) + ' q1 -5 6 -5" fill="none" stroke="#2a7" stroke-width="2"/>';
+    }
+    s = '<svg viewBox="0 0 360 260" width="360" role="img" aria-label="Biểu đồ tranh số táo bán được: thứ Hai 6 quả; thứ Ba 3 quả rưỡi; thứ Tư 5 quả; thứ Năm 4 quả rưỡi; thứ Sáu 4 quả; thứ Bảy 8 quả; mỗi quả bằng 10 kg, nửa quả bằng 5 kg">' +
+      '<g ' + G + ' stroke-width="1.5"><rect x="10" y="10" width="340" height="210"/><line x1="90" y1="10" x2="90" y2="220"/>';
+    for (i = 0; i < 6; i++) s += '<line x1="10" y1="' + (40 + i * 30) + '" x2="350" y2="' + (40 + i * 30) + '"/>';
+    s += '</g><g ' + T + ' font-weight="bold" text-anchor="middle"><text x="50" y="30">Thứ</text><text x="220" y="30">Số ki-lô-gam táo bán được</text></g>';
+    for (i = 0; i < rows.length; i++) {
+      y = 55 + i * 30;
+      s += '<g ' + T + ' text-anchor="middle"><text x="50" y="' + (y + 5) + '">' + rows[i][0] + '</text></g>';
+      for (j = 0; j < Math.floor(rows[i][1]); j++) s += apple(108 + j * 28, y, false);
+      if (rows[i][1] % 1) s += apple(108 + j * 28, y, true);
+    }
+    s += apple(100, 242, false) + apple(200, 242, true) +
+      '<g ' + T + '><text x="115" y="247">= 10 kg;</text><text x="208" y="247">= 5 kg</text></g></svg>';
+    return s;
+  })();
+
+  var de10 = [
+    TL(1, '(3 điểm)', 'Thực hiện phép tính (tính hợp lí nếu có thể):', [
+      S('a)', 'number', 2300, 1, ['Đặt thừa số chung: $23\\cdot15+23\\cdot85=23\\cdot(15+85)$.', '$=23\\cdot100=2300$.'], '23*15+23*85', { q: '$23\\cdot15+23\\cdot85$' }),
+      S('b)', 'number', 50, 1, ['$37+23=60$.', '$60+(-10)=50$.'], '37+23+(-10)', { q: '$37+23+(-10)$' }),
+      S('c)', 'number', 101, 1, ['$4^2=16$ và $2021^0=1$.', '$16:2=8$.', '$108-8+1=101$.'], '108-4**2/2+2021**0', { q: '$108-4^2:2+2021^0$' })
+    ]),
+    TL(2, '(1,5 điểm)', 'Tìm số tự nhiên $x$, biết:', [
+      S('a)', 'number', 19, 0.75, ['$28-x=3^2=9$.', '$x=28-9=19$.'], '28-3**2', { q: '$28-x=3^2$' }),
+      S('b)', 'number', 20, 0.75, ['$x+6=18+8=26$.', '$x=26-6=20$.'], '18+8-6', { q: '$(x+6)-8=18$' })
+    ]),
+    TL(3, '(1 điểm)', 'Một con diều hình thoi có hai đường chéo lần lượt là $5\\ dm$ và $8\\ dm$. Tính diện tích con diều. Biết diện tích hình thoi có độ dài hai đường chéo $m$ và $n$ là $S=\\dfrac{m\\cdot n}{2}$.', [
+      S('', 'number', 20, 1, ['Diện tích con diều: $5\\cdot8:2=20\\ (dm^2)$.'], '5*8/2', { q: 'Diện tích con diều (đơn vị dm²)' })
+    ]),
+    TL(4, '(1,5 điểm)', 'Một kiện hoa hồng có khoảng $100$ đến $150$ bông. Người ta bó thành từng bó $10$ bông, $12$ bông đều vừa đủ. Hỏi kiện hoa hồng có tổng cộng bao nhiêu bông?', [
+      S('', 'number', 120, 1.5, ['Số bông là một bội chung của $10$ và $12$.', '$10=2\\cdot5$; $12=2^2\\cdot3$ nên $BCNN(10;12)=2^2\\cdot3\\cdot5=60$.', '$BC(10;12)=B(60)=\\{0;60;120;180;\\ldots\\}$.', 'Vì số bông từ $100$ đến $150$ nên kiện hoa có $120$ bông.'],
+        '(()=>{for(let n=100;n<=150;n++)if(n%10==0&&n%12==0)return n})()', { q: 'Số bông hoa hồng' })
+    ]),
+    TL(5, '(1,5 điểm)', 'Cô Hương có một mảnh vườn hình chữ nhật với chiều dài $30\\ m$, chiều rộng $16\\ m$. Giữa mảnh vườn có một cái ao hình vuông cạnh $9\\ m$ dùng để nuôi cá, phần còn lại của mảnh vườn cô Hương dùng để trồng cam.', [
+      S('a)', 'number', 399, 1, ['Diện tích mảnh vườn: $30\\cdot16=480\\ (m^2)$.', 'Diện tích ao: $9^2=81\\ (m^2)$.', 'Diện tích trồng cam: $480-81=399\\ (m^2)$.'], '30*16-9*9', { q: 'Tính diện tích trồng cam (đơn vị m²)' }),
+      S('b)', 'number', 92, 0.5, ['Tấm lưới rào quanh vườn dài ít nhất bằng chu vi mảnh vườn.', '$2\\cdot(30+16)=92\\ (m)$.'], '2*(30+16)', { q: 'Cô Hương dự định mua một tấm lưới để rào xung quanh khu vườn. Hỏi cô cần phải mua tấm lưới dài ít nhất là bao nhiêu mét?' })
+    ], D10B5),
+    TL(6, '(1,5 điểm)', 'Biểu đồ tranh dưới đây cho biết khối lượng táo một cửa hàng bán được của các ngày trong tuần:', [
+      S('a)', 'list', '60;35;50;45;40;80', 0.75, ['Mỗi quả táo là $10\\ kg$, nửa quả là $5\\ kg$.', 'Thứ Hai: 60; Thứ Ba: 35; Thứ Tư: 50; Thứ Năm: 45; Thứ Sáu: 40; Thứ Bảy: 80 (kg).'], '[6,3.5,5,4.5,4,8].map(n=>n*10).join(";")',
+        { q: 'Lập bảng thống kê: nhập số kg táo bán được từ thứ Hai đến thứ Bảy (6 số, cách nhau bằng dấu ;)' }),
+      S('b)', 'text', 'Thứ Bảy', 0.25, ['Thứ Bảy bán được $80\\ kg$, nhiều nhất.'], '(()=>{const d=[60,35,50,45,40,80];return ["Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"][d.indexOf(Math.max(...d))]})()',
+        { q: 'Ngày nào cửa hàng bán được khối lượng táo nhiều nhất?', hint: 'Viết bằng chữ, VD: Thứ Hai' }),
+      S('c)', 'text', 'Thứ Ba', 0.25, ['Thứ Ba bán được $35\\ kg$, ít nhất.'], '(()=>{const d=[60,35,50,45,40,80];return ["Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"][d.indexOf(Math.min(...d))]})()',
+        { q: 'Ngày nào cửa hàng bán được khối lượng táo ít nhất?', hint: 'Viết bằng chữ, VD: Thứ Hai' }),
+      S('d)', 'number', 310, 0.25, ['$60+35+50+45+40+80=310\\ (kg)$.'], '60+35+50+45+40+80', { q: 'Tính tổng khối lượng táo cửa hàng bán được trong 6 ngày (đơn vị kg)' })
+    ], D10B6)
+  ];
+
   window.EXAMS = [
     { id: 1, title: 'Đề thi học kì I — Đề số 1', minutes: 90, items: de1 },
     { id: 2, title: 'Đề thi học kì I — Đề số 2', minutes: 90, items: de2 },
@@ -696,6 +754,7 @@
     { id: 6, title: 'Đề thi học kì I — Đề số 6', minutes: 90, items: de6 },
     { id: 7, title: 'Đề thi học kì I — Đề số 7', minutes: 90, items: de7 },
     { id: 8, title: 'Đề thi học kì I — Đề số 8', minutes: 90, items: de8 },
-    { id: 9, title: 'Đề thi học kì I — THCS Quang Trung (2021–2022)', minutes: 90, items: de9 }
+    { id: 9, title: 'Đề thi học kì I — THCS Quang Trung (2021–2022)', minutes: 90, items: de9 },
+    { id: 10, title: 'Đề thi học kì I — THCS Hoàng Hoa Thám (2021–2022)', minutes: 90, items: de10 }
   ];
 })();

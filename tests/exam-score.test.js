@@ -67,3 +67,19 @@ test('đề 9 (Quang Trung): 5 + 5 điểm, đáp án TN khớp bảng đáp án
   d9.items.forEach(it => it.subs.forEach((s, si) => { if (s.type === 'self') m[it.id + ':' + si] = true; else a[it.id + ':' + si] = s.answer; }));
   assert.equal(scoreExam(d9, a, m).total, 10);
 });
+test('đề 10 (Hoàng Hoa Thám): toàn tự luận, điểm và đáp án theo đáp án gốc', () => {
+  const { partMax } = require('../web/js/exam-score.js');
+  const d10 = win.EXAMS.find(e => e.id === 10);
+  assert.deepEqual(partMax(d10), { tn: 0, tl: 10 });
+  assert.deepEqual(d10.items.map(it => it.subs.map(s => [s.answer, s.points])), [
+    [['2300', 1], ['50', 1], ['101', 1]],
+    [['19', 0.75], ['20', 0.75]],
+    [['20', 1]],
+    [['120', 1.5]],
+    [['399', 1], ['92', 0.5]],
+    [['60;35;50;45;40;80', 0.75], ['Thứ Bảy', 0.25], ['Thứ Ba', 0.25], ['310', 0.25]]
+  ]);
+  const a = {};
+  d10.items.forEach(it => it.subs.forEach((s, si) => { a[it.id + ':' + si] = s.answer; }));
+  assert.equal(scoreExam(d10, a, {}).total, 10);
+});

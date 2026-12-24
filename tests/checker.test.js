@@ -34,3 +34,16 @@ test('empty', () => {
   for (const t of ['number', 'fraction', 'set', 'text', 'choice'])
     for (const i of ['', '   ', null, undefined]) assert.equal(s(check({ type: t, answer: '1' }, i)), 'empty');
 });
+test('list: đúng thứ tự, ngăn bằng ; hoặc ,', () => {
+  const q = { type: 'list', answer: '60;35;50' };
+  assert.equal(s(check(q, '60;35;50')), 'correct');
+  assert.equal(s(check(q, ' 60, 35 , 50 ')), 'correct');
+  assert.equal(s(check(q, '60;35;50;')), 'correct');
+  assert.equal(s(check(q, '35;60;50')), 'wrong');
+  assert.equal(s(check(q, '60;35')), 'wrong');
+  assert.equal(s(check(q, '603550')), 'wrong');
+  assert.equal(s(check(q, '  ')), 'empty');
+});
+test('text: chữ Việt gõ dạng tổ hợp (NFD) vẫn đúng', () => {
+  assert.equal(s(check({ type: 'text', answer: 'Thứ Bảy' }, 'thứ bảy'.normalize('NFD'))), 'correct');
+});

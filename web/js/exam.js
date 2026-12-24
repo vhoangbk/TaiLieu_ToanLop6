@@ -36,8 +36,8 @@
     var tn = e.items.filter(function (i) { return i.part === 'tn'; }).length, tl = e.items.length - tn;
     render('<a class="crumb" href="#/de">← Các đề</a><h1>' + e.title + '</h1><div class="card">' +
       '<p><b>Thời gian:</b> ' + e.minutes + ' phút (đồng hồ chạy ngay khi bấm bắt đầu).</p>' +
-      '<p><b>Cấu trúc:</b> ' + tn + ' câu trắc nghiệm (' + fmt(ES.partMax(e).tn) + ' điểm) và ' + tl + ' bài tự luận (' + fmt(ES.partMax(e).tl) + ' điểm).</p>' +
-      '<ul><li>Trắc nghiệm: chọn một đáp án.</li><li>Tự luận: nhập <b>đáp án cuối</b> của từng ý (số liền nhau, không dấu chấm phân cách). Em nên làm nháp ra giấy.</li>' +
+      '<p><b>Cấu trúc:</b> ' + (tn ? tn + ' câu trắc nghiệm (' + fmt(ES.partMax(e).tn) + ' điểm) và ' : '') + tl + ' bài tự luận (' + fmt(ES.partMax(e).tl) + ' điểm).</p>' +
+      '<ul>' + (tn ? '<li>Trắc nghiệm: chọn một đáp án.</li>' : '') + '<li>Tự luận: nhập <b>đáp án cuối</b> của từng ý (số liền nhau, không dấu chấm phân cách). Em nên làm nháp ra giấy.</li>' +
       '<li>Câu chứng minh: sau khi nộp, xem lời giải rồi tự đánh dấu đã hiểu hay chưa.</li></ul></div>' +
       '<div class="row"><button id="start">Bắt đầu làm bài</button>' +
       (H.runs(id).length ? '<a class="item" href="#/de/' + id + '/lich-su">Lịch sử làm bài (' + H.runs(id).length + ')</a>' : '') + '</div>');
@@ -49,7 +49,7 @@
     var h = '<div class="exambar"><span>⏱ <b id="clock"></b></span><button id="submit">Nộp bài</button></div><h1>' + e.title + '</h1>';
     var part = '';
     e.items.forEach(function (it) {
-      if (it.part !== part) { part = it.part; h += '<h2>' + (part === 'tn' ? 'Phần I. Trắc nghiệm (' + fmt(ES.partMax(e).tn) + ' điểm)' : 'Phần II. Tự luận (' + fmt(ES.partMax(e).tl) + ' điểm)') + '</h2>'; }
+      if (it.part !== part) { part = it.part; h += '<h2>' + (part === 'tn' ? 'Phần I. Trắc nghiệm (' + fmt(ES.partMax(e).tn) + ' điểm)' : (ES.partMax(e).tn ? 'Phần II. ' : '') + 'Tự luận (' + fmt(ES.partMax(e).tl) + ' điểm)') + '</h2>'; }
       h += '<div class="card"><b>' + it.title + '</b>' + (it.part === 'tn' ? '<span class="badge">' + fmt(it.subs[0].points) + ' đ</span>' : '') +
         (it.prompt ? '<div class="q-prompt">' + it.prompt + '</div>' : '') + (it.figure ? '<div class="fig">' + it.figure + '</div>' : '');
       it.subs.forEach(function (s, si) {
@@ -62,7 +62,7 @@
           }).join('') + '</div>';
         } else {
           h += '<div class="sub"><div class="q-prompt">' + (s.label && s.q ? '<b>' + s.label + '</b> ' : '') + (s.q || '') + ' <span class="badge">' + fmt(s.points) + ' đ</span></div>' +
-            '<input type="text" data-key="' + k + '" autocomplete="off" autocapitalize="off" inputmode="' + (s.type === 'number' ? 'decimal' : 'text') + '" placeholder="' + esc(s.hint || (s.type === 'set' ? '{...; ...}' : 'Đáp án')) + '" aria-label="Đáp án ' + esc(it.title + ' ' + s.label) + '"></div>';
+            '<input type="text" data-key="' + k + '" autocomplete="off" autocapitalize="off" inputmode="' + (s.type === 'number' ? 'decimal' : 'text') + '" placeholder="' + esc(s.hint || (s.type === 'set' ? '{...; ...}' : s.type === 'list' ? '...; ...; ...' : 'Đáp án')) + '" aria-label="Đáp án ' + esc(it.title + ' ' + s.label) + '"></div>';
         }
       });
       h += '</div>';
@@ -157,7 +157,7 @@
       else H.update(e.id, cur.runIdx, rec);
     }
     document.getElementById('scorebox').innerHTML = '<div class="bigscore">' + fmt(r.total) + ' / ' + fmt(max) + '</div>' +
-      '<p>Trắc nghiệm: <b>' + fmt(r.tn) + '/' + fmt(ES.partMax(e).tn) + '</b> · Tự luận: <b>' + fmt(r.tl) + '/' + fmt(ES.partMax(e).tl) + '</b></p>' +
+      '<p>' + (ES.partMax(e).tn ? 'Trắc nghiệm: <b>' + fmt(r.tn) + '/' + fmt(ES.partMax(e).tn) + '</b> · ' : '') + 'Tự luận: <b>' + fmt(r.tl) + '/' + fmt(ES.partMax(e).tl) + '</b></p>' +
       '<div class="bar"><i style="width:' + Math.round(100 * r.total / max) + '%"></i></div>';
     var L = { correct: ['ok', '✔ Đúng'], wrong: ['bad', '✘ Chưa đúng'], empty: ['bad', '✘ Bỏ trống'], pending: ['warn', 'Hãy tự đối chiếu lời giải rồi chọn bên dưới'] };
     r.items.forEach(function (it) {
@@ -187,7 +187,7 @@
       for (var i = runs.length - 1; i >= 0; i--) {
         var r = runs[i];
         h += '<a class="item" href="#/de/' + id + '/lich-su/' + i + '">' + fmt(r.total) + ' / ' + fmt(max) + ' điểm<small>' + runInfo(r) +
-          ' · TN ' + fmt(r.tn) + '/' + fmt(pm.tn) + ' · TL ' + fmt(r.tl) + '/' + fmt(pm.tl) + '</small></a>';
+          (pm.tn ? ' · TN ' + fmt(r.tn) + '/' + fmt(pm.tn) : '') + ' · TL ' + fmt(r.tl) + '/' + fmt(pm.tl) + '</small></a>';
       }
       h += '</div><div class="row"><button id="clearhist" class="sec">Xóa lịch sử đề này</button></div>';
     }

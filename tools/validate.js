@@ -35,7 +35,7 @@ function validateChapter(ch, expected) {
   return e;
 }
 function validateExams(exams) {
-  const e = [], ids = new Set(), T = ['number', 'fraction', 'set', 'text', 'choice', 'self'];
+  const e = [], ids = new Set(), T = ['number', 'fraction', 'set', 'list', 'text', 'choice', 'self'];
   const odd = (x) => typeof x === 'string' && (x.match(/\$/g) || []).length % 2;
   for (const ex of exams) {
     let tn = 0, tot = 0;
@@ -63,7 +63,7 @@ function validateExams(exams) {
       });
     }
     if (tot !== 1000) e.push(`đề ${ex.id}: tổng điểm ${tot / 100} ≠ 10`);
-    if (tn < 100 || tn > 500) e.push(`đề ${ex.id}: điểm trắc nghiệm ${tn / 100} ngoài khoảng 1–5`);
+    if (tn !== 0 && (tn < 100 || tn > 500)) e.push(`đề ${ex.id}: điểm trắc nghiệm ${tn / 100} ngoài khoảng 1–5`);
   }
   return e;
 }

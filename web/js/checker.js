@@ -11,6 +11,9 @@
     return clean(s).replace(/[{}]/g, '').split(/[;,]/).filter(function (x) { return x !== ''; })
       .map(function (x) { return x.replace(/^\+/, ''); }).sort().join(';');
   }
+  // Dãy có thứ tự: '60; 35, 50' → '60;35;50'
+  function toList(s) { return clean(s).split(/[;,]/).filter(function (x) { return x !== ''; }).join(';'); }
+  function toText(s) { return clean(s).normalize('NFC').toLowerCase(); }
   function check(q, input) {
     if (input === null || input === undefined || clean(input) === '') return { status: 'empty' };
     var a = clean(input), ok = false;
@@ -25,8 +28,9 @@
         ok = !!(p && r && p[0] * r[1] === r[0] * p[1]); break;
       }
       case 'set': ok = toSet(a) === toSet(q.answer); break;
+      case 'list': ok = toList(a) === toList(q.answer); break;
       case 'choice': ok = a === clean(q.answer); break;
-      default: ok = a.toLowerCase() === clean(q.answer).toLowerCase();
+      default: ok = toText(a) === toText(q.answer);
     }
     return { status: ok ? 'correct' : 'wrong' };
   }
