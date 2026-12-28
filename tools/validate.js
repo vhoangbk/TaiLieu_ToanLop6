@@ -3,7 +3,7 @@ const { check } = require('../web/js/checker.js');
 const REQ_T = ['id', 'name', 'level', 'signs', 'method', 'tips', 'mistakes', 'questions'];
 const REQ_Q = ['id', 'level', 'prompt', 'type', 'answer', 'steps'];
 const TYPES = ['number', 'fraction', 'set', 'text', 'choice'];
-const EXPECTED = [9, 11, 9, 10, 10, 9, 8, 9, 8, 9];
+const EXPECTED = [9, 11, 9, 10, 10, 10, 8, 9, 8, 9];
 function validateChapter(ch, expected) {
   const e = [], ids = new Set();
   if (!ch || !Array.isArray(ch.topics)) return ['chương thiếu topics'];
