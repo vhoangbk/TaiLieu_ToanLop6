@@ -14,7 +14,7 @@
         q('NB', 'Viết tập hợp $B=\\{x\\in ℕ^* \\mid x<4\\}$ bằng cách liệt kê.', 'set', '{1;2;3}',
           ['ℕ* không chứa số 0 nên $x$ bắt đầu từ 1.', '$x<4$ nên $x\\in\\{1;2;3\\}$.'], 'Array.from({length:3},(_,i)=>i+1).join(";")',
           { mistake: 'Nhầm ℕ* với ℕ nên thêm số 0 vào tập hợp.' }),
-        q('NB', 'Viết tập hợp $C=\\{x\\in ℕ \\mid 3<x\\le 7\\}$ bằng cách liệt kê.', 'set', '{4;5;6;7}',
+        q('NB', 'Viết tập hợp $C=\\{x\\in ℕ \\mid 3\\lt x\\le 7\\}$ bằng cách liệt kê.', 'set', '{4;5;6;7}',
           ['$x>3$ nên bắt đầu từ 4 (không lấy 3).', '$x\\le 7$ nên lấy cả 7.', '$C=\\{4;5;6;7\\}$.'], 'Array.from({length:4},(_,i)=>i+4).join(";")'),
         q('NB', 'Tập hợp các số tự nhiên từ 20 đến 50 (kể cả 20 và 50) có bao nhiêu phần tử?', 'number', '31',
           ['Áp dụng công thức: số phần tử $=50-20+1$.', '$=31$.'], '50-20+1'),
