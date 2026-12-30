@@ -8,5 +8,5 @@ window.MANIFEST = [
   { id: 7, title: 'Tính đối xứng của hình phẳng', topics: 9 },
   { id: 8, title: 'Điểm, đường thẳng, đoạn thẳng, góc', topics: 10 },
   { id: 9, title: 'Thu thập và biểu diễn dữ liệu', topics: 9 },
-  { id: 10, title: 'Xác suất thực nghiệm', topics: 9 }
+  { id: 10, title: 'Xác suất thực nghiệm', topics: 10 }
 ];
