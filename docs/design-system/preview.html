@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System — Luyện Toán lớp 6</title>
+<link rel="stylesheet" href="../../web/css/tokens.css">
+<link rel="stylesheet" href="../../web/css/components.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font:var(--font-size-lg)/var(--line-height-relaxed) var(--font-sans)}
+main{max-width:var(--size-container);margin:0 auto;padding:var(--space-4)}
+h1{font-size:var(--font-size-2xl);line-height:var(--line-height-tight)}
+h2{font-size:var(--font-size-xl);margin:var(--space-8) 0 var(--space-3)}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+.stack{display:grid;gap:var(--space-3)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:var(--space-2)}
+.sw div{border:1px solid var(--color-border);border-radius:var(--radius-sm);padding:var(--space-3);font-size:var(--font-size-sm)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-3)}
+@media (min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
+.space i{display:block;height:var(--space-3);background:var(--color-primary);border-radius:2px}
+.space{display:grid;grid-template-columns:130px 1fr;gap:var(--space-2);align-items:center;font-size:var(--font-size-sm)}
+</style>
+</head>
+<body>
+<main>
+<div class="row" style="justify-content:space-between">
+  <h1>Luyện Toán lớp 6 · Design System</h1>
+  <button class="btn btn--secondary btn--sm" id="theme">Đổi sáng / tối</button>
+</div>
+
+<h2>Màu</h2>
+<div class="sw" id="colors"></div>
+
+<h2>Chữ</h2>
+<div id="type"></div>
+
+<h2>Khoảng cách</h2>
+<div class="space" id="space"></div>
+
+<h2>Button</h2>
+<div class="row">
+  <button class="btn btn--primary btn--lg">Học tiếp</button>
+  <button class="btn btn--primary">Kiểm tra</button>
+  <button class="btn btn--secondary">Làm lại</button>
+  <button class="btn btn--tertiary">Chọn dạng khác</button>
+  <button class="btn btn--primary btn--sm">Nộp bài</button>
+  <button class="btn btn--primary" disabled>Đã khóa</button>
+</div>
+<div class="stack" style="margin-top:var(--space-4)">
+  <button class="btn btn--choice"><span class="btn__key">A</span>Tập rỗng ∅</button>
+  <button class="btn btn--choice is-selected" aria-pressed="true"><span class="btn__key">B</span>Đang chọn</button>
+  <button class="btn btn--choice is-correct" disabled><span class="btn__key">✓</span>Đáp án đúng</button>
+  <button class="btn btn--choice is-wrong" disabled><span class="btn__key">✗</span>Chọn sai</button>
+</div>
+
+<h2>Input</h2>
+<div class="stack">
+  <div class="field"><label class="field__label" for="i1">Đáp án</label><input class="input" id="i1" placeholder="Nhập số"><span class="field__hint">Ví dụ: 3/4</span></div>
+  <div class="field"><label class="field__label" for="i2">Ô có lỗi</label><input class="input" id="i2" aria-invalid="true" aria-describedby="e2"><span class="field__error" id="e2">Hãy nhập đáp án trước khi kiểm tra.</span></div>
+  <div class="field"><label class="field__label" for="i3">Đã chấm đúng</label><input class="input is-correct" id="i3" value="31" readonly></div>
+  <div class="field"><label class="field__label" for="i4">Bị khóa</label><input class="input" id="i4" value="12" disabled></div>
+</div>
+
+<h2>Card</h2>
+<div class="grid">
+  <a class="card card--interactive card--tile card--tile-1" href="#"><h3 class="card__title">Số tự nhiên</h3><span class="card__meta">40% hoàn thành</span></a>
+  <a class="card card--interactive card--tile card--tile-2" href="#"><h3 class="card__title">Tính chia hết</h3><span class="card__meta">8% hoàn thành</span></a>
+  <a class="card card--interactive card--tile card--tile-3" href="#"><h3 class="card__title">Số nguyên</h3><span class="card__meta">Chưa học</span></a>
+  <a class="card card--interactive card--tile card--tile-4" href="#"><h3 class="card__title">Phân số</h3><span class="card__meta">Chưa học</span></a>
+</div>
+<a class="card card--interactive" href="#" style="margin-top:var(--space-3)"><h3 class="card__title">Đề kiểm tra học kì</h3><span class="card__meta">10 đề · thi thử có giờ</span></a>
+</main>
+<script>
+(function () {
+  function add(id, html) { document.getElementById(id).innerHTML += html; }
+  ['primary:on-primary', 'primary-bg:primary-text', 'bg:text', 'surface:text', 'surface-muted:text-muted',
+    'success:on-success', 'success-bg:success-text', 'error:on-error', 'error-bg:error-text',
+    'warning:on-warning', 'warning-bg:warning-text', 'info:on-info', 'info-bg:info-text'].forEach(function (p) {
+    var a = p.split(':');
+    add('colors', '<div style="background:var(--color-' + a[0] + ');color:var(--color-' + a[1] + ')"><b>' + a[0] + '</b><br>' + a[1] + '</div>');
+  });
+  ['4xl', '3xl', '2xl', 'xl', 'lg', 'base', 'sm', 'xs'].forEach(function (s) {
+    add('type', '<div style="font-size:var(--font-size-' + s + ');line-height:var(--line-height-normal)">' + s + ' · Số nguyên tố, phân số tối giản</div>');
+  });
+  [1, 2, 3, 4, 6, 8, 12, 16].forEach(function (n) {
+    add('space', '<span>space-' + n + ' · ' + n * 4 + 'px</span><i style="width:var(--space-' + n + ')"></i>');
+  });
+  document.getElementById('theme').onclick = function () {
+    var r = document.documentElement;
+    var dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark';
+  };
+})();
+</script>
+</body>
+</html>
